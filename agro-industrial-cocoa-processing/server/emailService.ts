@@ -15,9 +15,9 @@ if (!fs.existsSync(EMAILS_ARCHIVE_DIR)) {
 }
 
 // Configuration des expéditeurs et destinataires
-const SENDER_EMAIL = process.env.SENDER_EMAIL || 'export@cacao-ivoire-industries.com';
-const SENDER_NAME = process.env.SENDER_NAME || 'Desk Export — Usine Cacao Ivoire';
-const COMMERCIAL_EMAIL_TO = process.env.COMMERCIAL_EMAIL_TO || 'commercial-desk@cacao-ivoire-industries.com';
+const SENDER_EMAIL = process.env.SENDER_EMAIL || 'contact@leb-tic.ci';
+const SENDER_NAME = process.env.SENDER_NAME || 'LEB-TIC SARL — Portail B2B';
+const COMMERCIAL_EMAIL_TO = process.env.COMMERCIAL_EMAIL_TO || 'commercial@leb-tic.ci';
 const SITE_URL = process.env.SITE_URL || 'http://localhost:3000';
 
 // Initialisation du client Resend si la clé est fournie
@@ -75,7 +75,15 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
   const safeProductsList = productsList.map(escapeHtml);
 
   const isSample = lead.is_sample_request === 1;
-  const requestLabel = isSample ? 'Demande d’Échantillons R&D Laboratoire' : 'Demande de Cotation Industrielle (Spot/FCL)';
+  const isTech = lead.request_type === 'tech_project';
+  const isPartnership = lead.request_type === 'partnership';
+  const requestLabel = isTech
+    ? 'Demande de Projet Technologies (TIC)'
+    : isPartnership
+    ? 'Proposition de Partenariat B2B'
+    : isSample
+    ? 'Demande d’Échantillons Cacao'
+    : 'Demande de Cotation Cacao B2B';
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -102,8 +110,8 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
 <body>
   <div class="container">
     <div class="header">
-      <h1>Usine Industrielle de Transformation du Cacao</h1>
-      <p>Desk Export & Solutions B2B · Bassin San Pedro & Abidjan</p>
+      <h1>LEB-TIC SARL</h1>
+      <p>Agro-industrie Cacao & Technologies (TIC) · Côte d'Ivoire</p>
     </div>
 
     <div class="body-content">
@@ -120,7 +128,7 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
       </p>
 
       <p style="font-size: 14px; line-height: 1.6; color: #4f4541;">
-        Votre dossier a été transmis à notre ingénieur commercial export référent pour la zone <strong>${safeCountry}</strong>. Une étude technique et notre cotation officielle vous parviendront sous <strong>24 à 48 heures ouvrées</strong>.
+        Votre dossier a été transmis à l'équipe référente de <strong>LEB-TIC SARL</strong> pour la zone <strong>${safeCountry}</strong>. Vous pouvez suivre l'avancement de votre demande à tout moment sur notre page Contact à l'aide de la référence <strong>${safeLeadId}</strong>.
       </p>
 
       <table class="lead-table">
@@ -133,34 +141,42 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
           <td class="val">${safeContactName} (${safeEmail})</td>
         </tr>
         <tr>
-          <td class="label">Volume / Format</td>
+          <td class="label">Objet / Volume</td>
           <td class="val">${safeOrderVolume}</td>
         </tr>
-        <tr>
+        ${
+          !isTech && !isPartnership
+            ? `<tr>
           <td class="label">Incoterm & Destination</td>
           <td class="val">${safeIncoterm} — ${safeDestination}</td>
         </tr>
         <tr>
-          <td class="label">Produits sélectionnés</td>
-          <td class="val">${safeProductsList.join(', ')}</td>
-        </tr>
+          <td class="label">Dérivés sélectionnés</td>
+          <td class="val">${safeProductsList.join(', ') || 'Aucun'}</td>
+        </tr>`
+            : ''
+        }
       </table>
 
       <div style="text-align: center;">
-        <a href="${SITE_URL}/catalogue" class="cta-button" target="_blank">
-          Consulter le Catalogue Technique & Fiches TDS
+        <a href="${SITE_URL}/${isTech ? 'technologies' : isPartnership ? 'partenariats' : 'agro-industrie'}" class="cta-button" target="_blank">
+          ${isTech ? 'Découvrir nos Solutions TIC' : isPartnership ? 'Consulter nos Axes de Partenariat' : 'Consulter le Catalogue Cacao'}
         </a>
       </div>
 
       <div class="quality-box">
-        <strong>Garanties Industrielles & Conformité :</strong><br>
-        Tous nos dérivés purs de cacao sont issus d’un pressage mécanique continu sous 450 bars, certifiés FSSC 22000 Ver. 6.0, ISO 9001 et strictement conformes au Règlement Européen Zéro Déforestation (EUDR 2023/1115) avec traçabilité polygonale GPS par lot.
+        <strong>LEB-TIC SARL — Engagement Qualité & Sécurité :</strong><br>
+        ${
+          isTech
+            ? 'Conseil, ingénierie informatique, infrastructures technologiques et cybersécurité adaptés aux enjeux opérationnels des entreprises.'
+            : 'Négoce, approvisionnement et distribution de dérivés du cacao (beurre, masse, poudre) via notre réseau de partenaires industriels qualifiés, dans une trajectoire de transformation industrielle à moyen terme.'
+        }
       </div>
     </div>
 
     <div class="footer">
-      Direction Commerciale & Export · Usine Industrielle de San Pedro · ZIP BP 1490 San Pedro, Côte d'Ivoire.<br>
-      © ${new Date().getFullYear()} Cacao Ivoire Industries. Tous droits réservés.
+      LEB-TIC SARL · République de Côte d'Ivoire · Agro-industrie & Technologies<br>
+      © ${new Date().getFullYear()} LEB-TIC SARL. Tous droits réservés.
     </div>
   </div>
 </body>
@@ -193,8 +209,16 @@ export function generateInternalAlertEmailHtml(lead: B2BLeadRecord): string {
   const safeProductsList = productsList.map(escapeHtml);
 
   const isSample = lead.is_sample_request === 1;
-  const priorityBadge = isSample ? 'PRIORITÉ R&D / ÉCHANTILLONS' : 'LEAD COMMERCIAL VOLUME FCL/LCL';
-  const badgeColor = isSample ? '#C29958' : '#2E5A36';
+  const isTech = lead.request_type === 'tech_project';
+  const isPartnership = lead.request_type === 'partnership';
+  const priorityBadge = isTech
+    ? 'PROJET TECHNOLOGIES (TIC)'
+    : isPartnership
+    ? 'PROPOSITION PARTENARIAT B2B'
+    : isSample
+    ? 'DEMANDE ÉCHANTILLONS CACAO'
+    : 'DEMANDE COTATION CACAO';
+  const badgeColor = isTech ? '#1E3A5F' : isSample ? '#C29958' : '#2E5A36';
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -228,7 +252,7 @@ export function generateInternalAlertEmailHtml(lead: B2BLeadRecord): string {
 
     <div class="content">
       <div class="meta-box">
-        <strong>ACTION REQUISE :</strong> Attribuer un ingénieur commercial et formuler une cotation sous 24h ouvrées.
+        <strong>ACTION REQUISE (LEB-TIC SARL) :</strong> Qualifier le dossier et répondre au contact ci-dessous.
       </div>
 
       <table class="table">
@@ -360,17 +384,17 @@ export async function sendRfqEmails(lead: B2BLeadRecord): Promise<{
   const customerHtml = generateCustomerEmailHtml(lead);
   const customerResult = await dispatchEmail({
     to: lead.email,
-    subject: `Accusé de réception de votre demande B2B — Réf. ${lead.id} | Usine Cacao Ivoire`,
+    subject: `Accusé de réception de votre demande — Réf. ${lead.id} | LEB-TIC SARL`,
     html: customerHtml,
     leadId: lead.id,
     type: 'CUSTOMER',
   });
 
-  // E-mail B : Alerte interne équipe commerciale export
+  // E-mail B : Alerte interne équipe LEB-TIC SARL
   const internalHtml = generateInternalAlertEmailHtml(lead);
   const internalResult = await dispatchEmail({
     to: COMMERCIAL_EMAIL_TO,
-    subject: `[LEAD B2B URGENT] Nouvelle demande de cotation : ${escapeHtml(lead.company_name)} (${escapeHtml(lead.country)}) — ${escapeHtml(lead.id)}`,
+    subject: `[LEB-TIC B2B] Nouvelle demande : ${escapeHtml(lead.company_name)} (${escapeHtml(lead.country)}) — ${escapeHtml(lead.id)}`,
     html: internalHtml,
     leadId: lead.id,
     type: 'INTERNAL',
