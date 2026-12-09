@@ -15,23 +15,33 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ onNavigate }) => {
         Page introuvable
       </h1>
 
-      <p className="text-base md:text-lg text-[#5c4033] mb-8 leading-relaxed max-w-xl mx-auto">
-        La ressource demandée n'existe pas ou son adresse a été modifiée. Vous pouvez parcourir notre catalogue technique pour accéder aux fiches de nos dérivés de cacao.
+      <p className="text-base md:text-lg text-[#57534E] mb-8 leading-relaxed max-w-xl mx-auto">
+        La ressource demandée n'existe pas ou son adresse a été modifiée. Accédez directement au pôle Agro-industrie (dérivés du cacao) ou au pôle Technologies de LEB-TIC SARL.
       </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
         <button
-          onClick={() => onNavigate('catalogue')}
-          className="w-full sm:w-auto px-6 py-3.5 bg-[#C29958] hover:bg-[#a88243] text-[#221510] font-semibold text-sm rounded-[6px] border border-[#a88243] transition-colors text-center"
+          type="button"
+          onClick={() => onNavigate('agro-industrie')}
+          className="w-full sm:w-auto min-h-[44px] px-6 py-3.5 bg-[#C29958] hover:bg-[#a88243] text-[#221510] font-semibold text-sm rounded-[6px] border border-[#a88243] transition-colors text-center cursor-pointer"
         >
-          Consulter le catalogue des dérivés
+          Pôle Agro-industrie (Cacao)
         </button>
 
         <button
-          onClick={() => onNavigate('home')}
-          className="w-full sm:w-auto px-6 py-3.5 bg-white border border-[#d8cfc4] hover:bg-[#f2ece1] text-[#221510] font-medium text-sm rounded-[6px] transition-colors text-center"
+          type="button"
+          onClick={() => onNavigate('technologies')}
+          className="w-full sm:w-auto min-h-[44px] px-6 py-3.5 bg-[#1E3A5F] hover:bg-[#0F172A] text-[#FFFFFF] font-semibold text-sm rounded-[6px] border border-[#1E3A5F] transition-colors text-center cursor-pointer"
         >
-          Retourner à l'accueil
+          Pôle Technologies (TIC)
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="w-full sm:w-auto min-h-[44px] px-6 py-3.5 bg-white border border-[#d8cfc4] hover:bg-[#f2ece1] text-[#221510] font-medium text-sm rounded-[6px] transition-colors text-center cursor-pointer"
+        >
+          Accueil LEB-TIC SARL
         </button>
       </div>
     </section>

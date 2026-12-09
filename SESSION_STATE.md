@@ -1,8 +1,8 @@
 # 📋 État de Session & Avancement du Projet (SESSION_STATE.md)
 
-**Date :** 7 Octobre 2026  
-**Projet :** Plateforme B2B Agro-Industrielle de Transformation du Cacao  
-**Statut global :** ✅ Application frontend opérationnelle, typée et compilée avec succès (`npm run build` OK, serveur local actif sur `http://localhost:3000`).
+**Date :** 9 Décembre 2026  
+**Projet :** Plateforme B2B Bi-Pôle LEB-TIC SARL (Négoce Agro-industriel Cacao & Technologies TIC)  
+**Statut global :** ✅ Application refondue sur la branche `dev` pour LEB-TIC SARL (`npm run lint` & `npm run build` OK, serveur local actif sur `http://localhost:3000/`, QA sécurité dynamique + incognito 375 px validée).
 
 ---
 
@@ -121,6 +121,13 @@
   - **Ligne de réassurance immédiate sous les CTA :** Ajout de 3 garanties clés en typographie monospace (`Cotation sous 24h ouvrées`, `Échantillons R&D 500g expédiés sous 48h`, `Certificats d'analyse (CoA) par lot`) répondant aux freins décisionnels immédiats de l'acheteur B2B.
   - **Optimisation de la flottaison mobile (Test 375 px) :** Réduction du padding vertical (`p-6 sm:p-10 lg:p-14`) et calibrage des zones tactiles à hauteur minimale de 44 px (Apple HIG) avec empilement fluide sur mobile (`w-full sm:w-auto`) pour garantir l'affichage complet du titre et des CTA sans défilement.
   - **Contrôle & Build :** `npm run lint` (`tsc --noEmit`) code 0, `npm run build` validé en 11.26s.
+- **Phase 20 Refonte Bi-Pôle LEB-TIC SARL, Visibilité IA (GEO) & Protocole de Test Dynamique (Branche `dev`) :**
+  - **Stratégie Git :** Création et bascule sur la branche `dev` (`main` préservée pour la production).
+  - **Identité réelle & véracité (`LEB-TIC SARL`) :** Suppression des capacités/métriques d'usine fictives (« 85 000 t/an San Pedro », « Hub Le Havre », « 38 450 ha », faux contacts) et alignement complet sur les deux pôles réels : Agro-industrie (négoce, approvisionnement, distribution de beurre, masse et poudre de cacao via partenaires industriels + orientation transformation à moyen terme) et Technologies (conseil, ingénierie informatique, infrastructures, cybersécurité).
+  - **Architecture 7 pages & Design System :** Navigation mise à jour (`Accueil | À propos | Agro-industrie | Technologies | Partenariats | Actualités | Contact`), création de `AboutView.tsx`, `TechnologiesView.tsx`, `PartnershipsView.tsx`, `NewsView.tsx`, ajout du comparateur Grille/Tableau dans `CatalogueView.tsx` et des pastilles de couleur dans `ProductCard.tsx`. Polices mises à jour vers `Plus Jakarta Sans` + `IBM Plex Sans` + `JetBrains Mono`.
+  - **Visibilité IA (GEO) :** Création de `public/llms.txt`, mise à jour de `public/sitemap.xml` et ajout des schémas JSON-LD `Organization` et `FAQPage` dans `index.html`.
+  - **Durcissement Sécurité Backend & Suivi Dossier :** Protection anti-IP-spoofing dans `server/rateLimiter.ts` (`TRUST_PROXY` explicite), extension Zod `.superRefine()` dans `server/validation.ts`, ajout de la route publique non-PII `GET /api/rfq/status/:ref` (`apiPlugin.ts` & `index.ts`), et autorisation CSP pour Cloudflare Web Analytics dans `server/securityHeaders.ts`.
+  - **Recette Dynamique & Navigation Privée 375 px :** En-têtes OWASP validés, payloads altérés/surdimensionnés/traversal rejetés, rate-limiter anti-spoofing confirmé à `429`, 0 overflow / 0 zone tactile < 44 px / 0 contraste WCAG < 4.5:1 / 0 erreur réseau locale sur les 7 vues en navigation privée. `npm run lint` code 0, `npm run build` réussi en 11.11s.
 
 
 ### B. Modélisation Exhaustive des Données Métier

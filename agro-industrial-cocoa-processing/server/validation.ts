@@ -56,10 +56,11 @@ export function isDisposableEmail(email: string): boolean {
 /**
  * Schéma Zod strict pour la validation du payload RFQ / Contact B2B
  */
-export const RfqPayloadSchema = z.object({
-  requestType: z.enum(['quote', 'sample', 'contract'] as const, {
-    message: 'Le type de demande doit être "quote", "sample" ou "contract"',
-  }),
+export const RfqPayloadSchema = z
+  .object({
+    requestType: z.enum(['quote', 'sample', 'contract', 'tech_project', 'partnership'] as const, {
+      message: 'Le type de demande doit être valide ("quote", "sample", "contract", "tech_project" ou "partnership")',
+    }),
 
   companyName: z
     .string()
@@ -122,33 +123,62 @@ export const RfqPayloadSchema = z.object({
     .optional()
     .transform((val) => sanitizeString(val || '')),
 
-  destinationPort: z
-    .string()
-    .min(2, 'Le port ou lieu de livraison doit contenir au moins 2 caractères')
-    .max(120, 'Le port de destination ne peut pas dépasser 120 caractères')
-    .transform(sanitizeString),
+    destinationPort: z
+      .string()
+      .max(120, 'Le port de destination ne peut pas dépasser 120 caractères')
+      .optional()
+      .transform((val) => sanitizeString(val || '')),
 
-  projectDescription: z
-    .string()
-    .max(2000, 'La description du projet ne peut pas excéder 2 000 caractères')
-    .optional()
-    .transform((val) => sanitizeString(val || '')),
+    projectDescription: z
+      .string()
+      .max(2000, 'La description du projet ne peut pas excéder 2 000 caractères')
+      .optional()
+      .transform((val) => sanitizeString(val || '')),
 
-  // Sélection obligatoire d'au moins un produit ou échantillon
-  selectedProductIds: z
-    .array(z.string().max(80))
-    .min(1, 'Veuillez sélectionner au moins un ingrédient ou échantillon dans votre demande'),
+    // Produits cacaotés (requis uniquement pour les requêtes Agro-industrie)
+    selectedProductIds: z
+      .array(z.string().max(80))
+      .default([]),
 
-  // Champ honeypot invisible anti-spam (doit impérativement être vide)
-  honeypot: z
-    .string()
-    .max(0, 'Tentative de soumission automatisée détectée')
-    .optional(),
+    // Champ honeypot invisible anti-spam (doit impérativement être vide)
+    honeypot: z
+      .string()
+      .max(0, 'Tentative de soumission automatisée détectée')
+      .optional(),
 
-  // Jeton cryptographique Cloudflare Turnstile anti-bot
-  turnstileToken: z
-    .string()
-    .optional(),
-});
+    // Jeton cryptographique Cloudflare Turnstile anti-bot
+    turnstileToken: z
+      .string()
+      .optional(),
+  })
+  .superRefine((data, ctx) => {
+    const isAgro =
+      data.requestType === 'quote' ||
+      data.requestType === 'sample' ||
+      data.requestType === 'contract';
+
+    if (isAgro) {
+      if (!data.selectedProductIds || data.selectedProductIds.length < 1) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['selectedProductIds'],
+          message: 'Veuillez sélectionner au moins un dérivé de cacao dans votre demande',
+        });
+      }
+      if (!data.destinationPort || data.destinationPort.length < 2) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['destinationPort'],
+          message: 'Le port ou lieu de livraison doit contenir au moins 2 caractères',
+        });
+      }
+    } else if (!data.projectDescription || data.projectDescription.length < 10) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['projectDescription'],
+        message: 'Veuillez décrire votre projet TIC ou proposition de partenariat (au moins 10 caractères)',
+      });
+    }
+  });
 
 export type ValidatedRfqPayload = z.infer<typeof RfqPayloadSchema>;

@@ -14,6 +14,7 @@ const pluginLeadIdSchema = z.string().trim().regex(/^[a-zA-Z0-9_\-]+$/);
 const pluginLeadStatusSchema = z.enum(['nouveau', 'contacté', 'devis_envoyé', 'échantillon_expédié', 'clôturé']);
 const pluginDocSlugSchema = z.string().trim().regex(/^[a-z0-9\-]+$/i);
 const pluginDocLotSchema = z.string().trim().regex(/^[a-zA-Z0-9\-]+$/);
+const pluginStatusRefSchema = z.string().trim().regex(/^RFQ-\d{4}-\d{6}$/);
 
 /**
  * Lit le flux HTTP entrant avec un plafond strict de 100 Ko,
@@ -126,6 +127,61 @@ export function rfqApiPlugin(): Plugin {
               })
             );
           }
+          return;
+        }
+
+        // 1bis. Consultation publique minimaliste du statut d'un dossier RFQ (GET /api/rfq/status/:ref)
+        if (req.method === 'GET' && url.startsWith('/api/rfq/status/')) {
+          const clientIp = getClientIp(req);
+          const limitCheck = rateLimiter.check('status', clientIp, RATE_LIMIT_RULES.STATUS_LOOKUP);
+          res.setHeader('X-RateLimit-Limit', limitCheck.limit);
+          res.setHeader('X-RateLimit-Remaining', limitCheck.remaining);
+          res.setHeader('X-RateLimit-Reset', Math.ceil(limitCheck.resetTimeMs / 1000));
+
+          if (!limitCheck.allowed) {
+            res.statusCode = 429;
+            res.setHeader('Content-Type', 'application/json');
+            res.setHeader('Retry-After', limitCheck.retryAfterSeconds);
+            res.end(
+              JSON.stringify({
+                success: false,
+                error: 'Too Many Requests',
+                message: limitCheck.message,
+                retryAfterSeconds: limitCheck.retryAfterSeconds,
+              })
+            );
+            return;
+          }
+
+          const rawRef = url.replace('/api/rfq/status/', '').trim().toUpperCase();
+          const parsedRef = pluginStatusRefSchema.safeParse(rawRef);
+          if (!parsedRef.success) {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ success: false, message: 'Format de référence RFQ invalide.' }));
+            return;
+          }
+
+          const lead = getLeadById(parsedRef.data);
+          if (!lead) {
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ success: false, message: 'Dossier introuvable.' }));
+            return;
+          }
+
+          // Retourner uniquement des champs non personnels (aucune fuite PII)
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(
+            JSON.stringify({
+              success: true,
+              reference: lead.id,
+              status: lead.status,
+              createdAt: lead.created_at,
+              isSample: Boolean(lead.is_sample_request),
+            })
+          );
           return;
         }
 

@@ -61,7 +61,7 @@ export const ProductImage: React.FC<ProductImageProps> = ({
           {/* Skeleton Pulse */}
           {!imageLoaded && (
             <div className="absolute inset-0 bg-[#F1EDE7] animate-pulse flex items-center justify-center">
-              <span className="font-mono text-[10px] text-[#8C827A] tracking-wider uppercase">
+              <span className="font-mono text-[10px] text-[#57534E] tracking-wider uppercase">
                 Chargement visuel...
               </span>
             </div>

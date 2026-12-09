@@ -17,6 +17,7 @@ export function buildContentSecurityPolicy(isDev: boolean = false): string {
     "'self'",
     "'unsafe-inline'",
     'https://challenges.cloudflare.com',
+    'https://static.cloudflareinsights.com',
   ];
 
   if (isDev) {
@@ -27,6 +28,7 @@ export function buildContentSecurityPolicy(isDev: boolean = false): string {
   const connectSrc = [
     "'self'",
     'https://challenges.cloudflare.com',
+    'https://cloudflareinsights.com',
     'ws:',
     'wss:',
   ];

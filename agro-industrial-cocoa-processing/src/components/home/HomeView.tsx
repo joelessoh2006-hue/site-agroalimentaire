@@ -1,17 +1,11 @@
 import React from 'react';
 import { CocoaProduct } from '../../types';
 import { COCOA_PRODUCTS } from '../../data/products';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ExternalLink,
-  Send
-} from 'lucide-react';
-import { ProductImage } from '../common/ProductImage';
+import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { ProductCard } from '../ProductCard';
 
 interface HomeViewProps {
-  onNavigate: (view: string, productId?: string) => void;
+  onNavigate: (view: string, productId?: string, options?: { contactType?: string }) => void;
   onOpenSpecs: (product: CocoaProduct) => void;
   onToggleRfq: (product: CocoaProduct) => void;
   selectedRfqProductIds: string[];
@@ -19,388 +13,254 @@ interface HomeViewProps {
 
 export const HomeView: React.FC<HomeViewProps> = ({
   onNavigate,
-  onOpenSpecs,
   onToggleRfq,
   selectedRfqProductIds,
 }) => {
+  // 3 références phares : 1 Beurre, 1 Poudre, 1 Masse
+  const featuredProducts = [
+    COCOA_PRODUCTS.find((p) => p.id === 'beurre-cacao-naturel-alimentaire'),
+    COCOA_PRODUCTS.find((p) => p.id === 'poudre-cacao-naturelle-alimentaire'),
+    COCOA_PRODUCTS.find((p) => p.id === 'masse-cacao-alimentaire'),
+  ].filter((p): p is CocoaProduct => Boolean(p));
+
   return (
     <div className="space-y-20">
-      {/* 1. Hero Section Industrielle avec fond visuel adapté */}
+      {/* 1. Hero Bi-Pôle LEB-TIC SARL */}
       <section className="relative overflow-hidden text-[#F8F4EE] rounded-[8px] border border-[#4A2C21] p-6 sm:p-10 lg:p-14 bg-[#140C08]">
-        {/* Fond visuel : fèves de cacao et pluie de poudre de cacao pure */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <img
             src="/images/hero-bg.jpg"
-            alt="Fèves de cacao brut et fine poudre de cacao pure"
+            alt="Produits dérivés du cacao : fèves, beurre, masse et poudre"
             className="w-full h-full object-cover object-right"
             loading="eager"
             fetchPriority="high"
           />
-          {/* Dégradés d'ombrage pour lisibilité stricte du texte industriel */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#140C08] via-[#140C08]/85 to-[#140C08]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#140C08]/90 via-transparent to-[#140C08]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#140C08] via-[#140C08]/88 to-[#140C08]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#140C08]/95 via-transparent to-[#140C08]/45" />
         </div>
 
         <div className="relative z-10 max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#221510]/90 backdrop-blur-sm border border-[#4A2C21] rounded-[4px] text-xs font-mono text-[#C29958] uppercase tracking-wider">
-            <span>Usine de San Pedro · Hub logistique Le Havre · Export mondial FCL</span>
+            <span>LEB-TIC SARL · Entreprise Ivoirienne · Agro-industrie & Technologies</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF] leading-[1.12]">
-            Transformateur de cacao pur : beurres, poudres et masses pour l'industrie
+            Négoce de dérivés du cacao et solutions technologiques pour les entreprises
           </h1>
 
-          <p className="font-body text-base sm:text-lg text-[#E4DDD3]/90 leading-relaxed max-w-3xl">
-            Broyage, pressage mécanique et raffinage de fèves ivoiriennes tracées par polygone GPS. Nous approvisionnons les chocolatiers, formulateurs agroalimentaires et marques cosmétiques sous certification FSSC 22000 et conformité EUDR 2023/1115.
+          <p className="font-body text-base sm:text-lg text-[#E4DDD3]/95 leading-relaxed max-w-3xl">
+            LEB-TIC SARL approvisionne les marchés locaux et internationaux en beurre, masse et poudre de cacao via son réseau de partenaires industriels, tout en accompagnant les organisations dans leurs projets informatiques, infrastructures et cybersécurité.
           </p>
 
           <div className="pt-2 space-y-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <button
-                onClick={() => onNavigate('contact')}
-                className="min-h-[44px] px-6 py-3.5 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer border border-[#b08745] shadow-xs"
+                type="button"
+                onClick={() => onNavigate('agro-industrie')}
+                className="min-h-[44px] px-6 py-3.5 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer border border-[#b08745]"
               >
-                <Send className="w-4 h-4" />
-                <span>Demander un devis & échantillons R&D</span>
+                <span>Découvrir le pôle Agro-industrie</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
-                onClick={() => onNavigate('catalogue')}
-                className="min-h-[44px] px-6 py-3.5 text-xs font-display font-semibold uppercase tracking-wider text-[#F8F4EE] bg-[#221510]/85 border border-[#C29958]/40 rounded-[6px] hover:bg-[#301C15] hover:border-[#C29958] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                type="button"
+                onClick={() => onNavigate('technologies')}
+                className="min-h-[44px] px-6 py-3.5 text-xs font-display font-semibold uppercase tracking-wider text-[#F8F4EE] bg-[#0F172A]/90 border border-[#64748B] rounded-[6px] hover:bg-[#1E3A5F] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Consulter le catalogue technique (9 références)</span>
+                <span>Explorer le pôle Technologies</span>
                 <ArrowRight className="w-4 h-4 text-[#C29958]" />
               </button>
             </div>
 
-            {/* Ligne de réassurance immédiate sous les CTA */}
-            <div className="pt-1 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs font-mono text-[#E4DDD3]/80">
+            {/* Ligne de réassurance factuelle sous les CTA */}
+            <div className="pt-1 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs font-mono text-[#E4DDD3]/85">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#C29958] shrink-0" />
-                <span>Cotation sous 24h ouvrées</span>
+                <span>Négoce & distribution cacao (Beurre · Masse · Poudre)</span>
               </span>
-              <span className="text-[#C29958]/40 hidden sm:inline">·</span>
+              <span className="text-[#C29958]/50 hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#C29958] shrink-0" />
-                <span>Échantillons R&D 500g expédiés sous 48h</span>
+                <span>Conseil IT, infrastructures & cybersécurité</span>
               </span>
-              <span className="text-[#C29958]/40 hidden sm:inline">·</span>
+              <span className="text-[#C29958]/50 hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#C29958] shrink-0" />
-                <span>Certificats d'analyse (CoA) par lot</span>
+                <span>Vision transformation industrielle à moyen terme</span>
               </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bande de 4 repères structurels véridiques (zéro chiffre inventé) */}
+        <div className="relative z-10 mt-12 pt-8 border-t border-[#4A2C21]/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div>
+            <div className="font-mono text-sm font-bold text-[#C29958] uppercase">
+              Pôle 01 · Agro-industrie
+            </div>
+            <div className="font-display text-xs text-[#F8F4EE] mt-1">
+              Beurre, masse et poudre de cacao
+            </div>
+          </div>
+
+          <div>
+            <div className="font-mono text-sm font-bold text-[#C29958] uppercase">
+              Modèle Opérationnel
+            </div>
+            <div className="font-display text-xs text-[#F8F4EE] mt-1">
+              Sourcing & partenaires industriels certifiés
+            </div>
+          </div>
+
+          <div>
+            <div className="font-mono text-sm font-bold text-[#C29958] uppercase">
+              Cap Moyen Terme
+            </div>
+            <div className="font-display text-xs text-[#F8F4EE] mt-1">
+              Développement vers la transformation industrielle
+            </div>
+          </div>
+
+          <div>
+            <div className="font-mono text-sm font-bold text-[#C29958] uppercase">
+              Pôle 02 · Technologies
+            </div>
+            <div className="font-display text-xs text-[#F8F4EE] mt-1">
+              Conseil IT, ingénierie, réseaux & cybersécurité
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Segments de Marché B2B */}
+      {/* 2. Nos Deux Pôles Stratégiques (Hub & Spoke) */}
       <section className="space-y-8">
         <div className="border-b border-[#E4DDD3] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-xs text-[#C29958] uppercase tracking-wider font-bold">
-              SOLUTIONS PAR FILIÈRE INDUSTRIELLE
+            <span className="font-mono text-xs text-[#7A561C] uppercase tracking-wider font-bold">
+              ACTIVITÉS STRATÉGIQUES · LEB-TIC SARL
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#221510] mt-1">
-              Trois Grands Segments Métier
+              Deux Pôles Complémentaires au Service des Marchés
             </h2>
           </div>
-          <p className="font-body text-xs text-[#5D5753] max-w-md">
-            Chaque filière industrielle bénéficie de spécifications physico-chimiques et de conditionnements adaptés à ses contraintes opératoires.
+          <p className="font-body text-xs text-[#57534E] max-w-md">
+            Création de valeur sur les marchés africains et internationaux par la maîtrise des approvisionnements cacao et de l'ingénierie numérique.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Segment 1: Chocolaterie */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 space-y-4 hover:border-[#C29958] transition-colors group">
-            <div className="flex items-center justify-between border-b border-[#E4DDD3]/60 pb-3">
-              <span className="font-mono text-xs font-bold text-[#9C7336] bg-[#FAF7F2] border border-[#E4DDD3] px-2.5 py-1 rounded-[4px] tracking-wider">
-                SEG · 01 / CHO
-              </span>
-              <span className="font-mono text-[10px] text-[#78716C]">
-                PPP · LIQ · POW
-              </span>
-            </div>
-            <div>
-              <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                Chocolaterie Fine & Industrielle
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Pôle 1 : Agro-industrie */}
+          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-8 space-y-5 hover:border-[#7A561C] transition-colors flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E4DDD3]/70 pb-3">
+                <span className="font-mono text-xs font-bold text-[#7A561C] bg-[#FAF7F2] border border-[#E4DDD3] px-2.5 py-1 rounded-[4px]">
+                  PÔLE 01 · AGRO-INDUSTRIE
+                </span>
+                <span className="font-mono text-[11px] text-[#57534E]">NÉGOCE & DISTRIBUTION</span>
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#221510]">
+                Approvisionnement & Négoce de Dérivés du Cacao
               </h3>
+              <p className="font-body text-sm text-[#4f4541] leading-relaxed">
+                Approvisionnement, achat-vente, commercialisation et distribution de beurre de cacao, masse de cacao et poudre de cacao via notre réseau de fournisseurs et partenaires industriels, avec une orientation vers la transformation industrielle à moyen terme.
+              </p>
+              <ul className="space-y-1.5 text-xs text-[#221510] pt-2 border-t border-[#E4DDD3]/60">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
+                  <span>Beurres de cacao (alimentaires & cosmétiques)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
+                  <span>Poudres de cacao naturelles & alcalinisées</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
+                  <span>Masses de cacao pures & tourteaux de cacao</span>
+                </li>
+              </ul>
             </div>
-            <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-              Masse pure de cacao à granulométrie sub-micrométrique (&lt; 20 µm) pour un conchage accéléré, beurre de cacao Pure Prime Pressed (PPP) à cristallisation bêta V sonore, et poudres riches 20-22% pour ganaches de prestige.
-            </p>
-            <ul className="space-y-1.5 text-xs text-[#221510] pt-2 border-t border-[#E4DDD3]/60">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Masse Pure 52/54 (Pains 25 kg ou Citerne 24T)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Beurre Naturel Doré (FFA &lt; 1.75%)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Poudre Alcalinisée 20-22% Haut de Gamme</span>
-              </li>
-            </ul>
+
             <div className="pt-2">
               <button
-                onClick={() => onNavigate('catalogue')}
-                className="text-xs font-display font-semibold uppercase tracking-wider text-[#C29958] hover:text-[#221510] inline-flex items-center gap-1 cursor-pointer"
+                type="button"
+                onClick={() => onNavigate('agro-industrie')}
+                className="min-h-[44px] px-5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] hover:bg-[#b08745] border border-[#b08745] rounded-[6px] inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <span>Voir les ingrédients chocolatiers</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Accéder au catalogue cacao</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Segment 2: Biscuiterie & Glacerie */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 space-y-4 hover:border-[#C29958] transition-colors group">
-            <div className="flex items-center justify-between border-b border-[#E4DDD3]/60 pb-3">
-              <span className="font-mono text-xs font-bold text-[#9C7336] bg-[#FAF7F2] border border-[#E4DDD3] px-2.5 py-1 rounded-[4px] tracking-wider">
-                SEG · 02 / BIS
-              </span>
-              <span className="font-mono text-[10px] text-[#78716C]">
-                ALK 10-12 · KIB
-              </span>
-            </div>
-            <div>
-              <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                Biscuiterie, Confiserie & Glacerie
+          {/* Pôle 2 : Technologies */}
+          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-8 space-y-5 hover:border-[#1E3A5F] transition-colors flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E4DDD3]/70 pb-3">
+                <span className="font-mono text-xs font-bold text-[#1E3A5F] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-[4px]">
+                  PÔLE 02 · TECHNOLOGIES
+                </span>
+                <span className="font-mono text-[11px] text-[#57534E]">CONSEIL & INGÉNIERIE TIC</span>
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#0F172A]">
+                Solutions Informatiques, Infrastructures & Cybersécurité
               </h3>
+              <p className="font-body text-sm text-[#4f4541] leading-relaxed">
+                Accompagnement des organisations dans leurs projets informatiques et numériques : conseil stratégique, ingénierie informatique, déploiement d'infrastructures technologiques, cybersécurité et développement de solutions sur mesure.
+              </p>
+              <ul className="space-y-1.5 text-xs text-[#0F172A] pt-2 border-t border-[#E4DDD3]/60">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" />
+                  <span>Conseil SI & Développement logiciel métier</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" />
+                  <span>Infrastructures réseaux, systèmes & continuité d'activité</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" />
+                  <span>Cybersécurité applicative et protection des données</span>
+                </li>
+              </ul>
             </div>
-            <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-              Poudres de cacao alcalinisées Dutch 10-12% hautement dispersibles sans grumeaux, poudres naturelles fruitées sans additif, tourteaux compacts (« Troutrou ») pour meunerie et beurres désodorisés à goût neutre.
-            </p>
-            <ul className="space-y-1.5 text-xs text-[#221510] pt-2 border-t border-[#E4DDD3]/60">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Poudre Alcalinisée 10-12% (Dispersibilité flash)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Beurre Désodorisé Blanc Raffiné (Neutre inodore)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Tourteaux 10-12% (Big Bags 1 000 kg)</span>
-              </li>
-            </ul>
-            <div className="pt-2">
-              <button
-                onClick={() => onNavigate('catalogue')}
-                className="text-xs font-display font-semibold uppercase tracking-wider text-[#C29958] hover:text-[#221510] inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>Découvrir les poudres & tourteaux</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
 
-          {/* Segment 3: Cosmétique & Dermopharmacie */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 space-y-4 hover:border-[#C29958] transition-colors group">
-            <div className="flex items-center justify-between border-b border-[#E4DDD3]/60 pb-3">
-              <span className="font-mono text-xs font-bold text-[#2E5A36] bg-[#2E5A36]/10 border border-[#2E5A36]/30 px-2.5 py-1 rounded-[4px] tracking-wider">
-                INCI / COSMOS
-              </span>
-              <span className="font-mono text-[10px] text-[#78716C]">
-                CAS 8002-31-1
-              </span>
-            </div>
-            <div>
-              <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                Cosmétique & Dermopharmacie
-              </h3>
-            </div>
-            <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-              Matières premières végétales certifiées Ecocert Cosmos. Beurre de cacao cosmétique pur (INCI: Theobroma Cacao Seed Butter, CAS: 8002-31-1) et masses concentrées en polyphénols antioxydants et théobromine pour soins réparateurs.
-            </p>
-            <ul className="space-y-1.5 text-xs text-[#221510] pt-2 border-t border-[#E4DDD3]/60">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Beurre Cosmétique Pur (Fusion corporelle 32°C)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Masse Cosmétique Détox (&gt; 4 000 mg polyphénols)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A36] shrink-0" />
-                <span>Contrôle microbiologique stérile Ph. Eur.</span>
-              </li>
-            </ul>
             <div className="pt-2">
               <button
-                onClick={() => onNavigate('catalogue')}
-                className="text-xs font-display font-semibold uppercase tracking-wider text-[#C29958] hover:text-[#221510] inline-flex items-center gap-1 cursor-pointer"
+                type="button"
+                onClick={() => onNavigate('technologies')}
+                className="min-h-[44px] px-5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#1E3A5F] hover:bg-[#0F172A] border border-[#1E3A5F] rounded-[6px] inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <span>Consulter la gamme cosmétique</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Découvrir nos services TIC</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Bento Grid : Capacités & Gouvernance Industrielle */}
-      {/* 3. Piliers Industriels & Gouvernance Opérationnelle */}
-      <section className="space-y-6">
-        <div className="border-b border-[#E4DDD3] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-xs text-[#C29958] uppercase tracking-wider font-bold">
-              CADRE NORMATIF & CAPACITÉS D'USINE
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#221510] mt-1">
-              Gouvernance Industrielle & Logistique
-            </h2>
-          </div>
-          <p className="font-body text-xs text-[#5D5753] max-w-sm">
-            Audits continus, contrôle laboratoire par lot et expéditions maritimes cadencées vers l'Europe et l'Amérique du Nord.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Pilier 1 : Traçabilité EUDR */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#C29958] transition-colors group">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[#E4DDD3] pb-2">
-                <span className="font-mono text-xs font-bold text-[#2E5A36] bg-[#EBF5ED] px-2 py-0.5 rounded-[4px] border border-[#C5E1CB]">
-                  EU 2023/1115
-                </span>
-                <span className="font-mono text-[10px] text-[#78716C]">
-                  REG · TRACE
-                </span>
-              </div>
-              <div>
-                <span className="text-[10px] font-mono text-[#2E5A36] font-bold uppercase tracking-wider block">
-                  RÈGLEMENT UE 2023/1115
-                </span>
-                <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                  Traçabilité Polygonale GPS
-                </h3>
-              </div>
-              <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-                Chaque lot est adossé aux polygones cartographiques de nos coopératives partenaires. Audits réguliers par imagerie satellite Sentinel-2 prouvant l'absence de déforestation post-2020.
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-[#E4DDD3] font-mono text-xs space-y-1.5">
-              <div className="flex justify-between">
-                <span className="text-[#5D5753]">Superficie géomappée :</span>
-                <strong className="text-[#221510]">38 450 ha</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#5D5753]">Polygones audités :</span>
-                <strong className="text-[#221510]">14 250 parcelles</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#5D5753]">Conformité EUDR :</span>
-                <strong className="text-[#2E5A36]">100% vérifiée</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* Pilier 2 : Laboratoire ISO 17025 */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#C29958] transition-colors group">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[#E4DDD3] pb-2">
-                <span className="font-mono text-xs font-bold text-[#221510] bg-[#FAF7F2] px-2 py-0.5 rounded-[4px] border border-[#E4DDD3]">
-                  ISO/IEC 17025
-                </span>
-                <span className="font-mono text-[10px] text-[#78716C]">
-                  LAB · ICP-MS
-                </span>
-              </div>
-              <div>
-                <span className="text-[10px] font-mono text-[#C29958] font-bold uppercase tracking-wider block">
-                  ACCRÉDITATION ISO 17025
-                </span>
-                <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                  Laboratoire Analytique Interne
-                </h3>
-              </div>
-              <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-                Spectrométrie ICP-MS pour le dosage du cadmium (&lt; 0.050 ppm) et plomb, PCR temps réel pour Salmonella (375 g) et chromatographie HPLC pour mycotoxines avant toute libération.
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-[#E4DDD3] space-y-2">
-              <div className="flex flex-wrap gap-1 font-mono text-[10px]">
-                <span className="bg-[#F8F4EE] border border-[#E4DDD3] px-2 py-0.5 rounded-[4px] text-[#221510]">FSSC 22000</span>
-                <span className="bg-[#F8F4EE] border border-[#E4DDD3] px-2 py-0.5 rounded-[4px] text-[#221510]">Halal</span>
-                <span className="bg-[#F8F4EE] border border-[#E4DDD3] px-2 py-0.5 rounded-[4px] text-[#221510]">Kasher</span>
-                <span className="bg-[#F8F4EE] border border-[#E4DDD3] px-2 py-0.5 rounded-[4px] text-[#221510]">Bio / Cosmos</span>
-              </div>
-              <button
-                onClick={() => onNavigate('qualite')}
-                className="w-full py-2 px-3 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#F8F4EE] border border-[#E4DDD3] rounded-[6px] hover:border-[#C29958] hover:bg-[#FAF7F2] transition-colors cursor-pointer text-center"
-              >
-                Consulter les protocoles d'analyse
-              </button>
-            </div>
-          </div>
-
-          {/* Pilier 3 : Conditionnements & Logistique */}
-          <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[#C29958] transition-colors group">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[#E4DDD3] pb-2">
-                <span className="font-mono text-xs font-bold text-[#4A2C21] bg-[#FAF7F2] px-2 py-0.5 rounded-[4px] border border-[#E4DDD3]">
-                  FCL · SAN PEDRO
-                </span>
-                <span className="font-mono text-[10px] text-[#78716C]">
-                  LOG · 24T/CIT
-                </span>
-              </div>
-              <div>
-                <span className="text-[10px] font-mono text-[#C29958] font-bold uppercase tracking-wider block">
-                  LOGISTIQUE FCL & LCL
-                </span>
-                <h3 className="font-display text-lg font-bold text-[#221510] group-hover:text-[#4A2C21] transition-colors mt-0.5">
-                  Formats Export & Cadencement
-                </h3>
-              </div>
-              <p className="font-body text-xs text-[#4f4541] leading-relaxed">
-                Cartons 25 kg sous liner PE, sacs kraft soudés, fûts métalliques 190 kg, Big Bags 1 000 kg et citernes inox 316L (24 t liquides maintenues à 45°C). Départ portuaire direct à San Pedro.
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-[#E4DDD3] space-y-2">
-              <div className="font-mono text-[11px] text-[#5D5753]">
-                Incoterms : <strong className="text-[#221510]">FOB San Pedro / CIF Le Havre, Rotterdam, Anvers</strong>
-              </div>
-              <button
-                onClick={() => onNavigate('contact')}
-                className="w-full py-2 px-3 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors cursor-pointer text-center border border-[#b08745]"
-              >
-                Demander une cotation logistique
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Aperçu des 6 Premiers Ingrédients du Catalogue */}
+      {/* 3. Aperçu du Catalogue Cacao (3 références représentatives) */}
       <section className="space-y-6">
         <div className="border-b border-[#E4DDD3] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-xs text-[#C29958] uppercase tracking-wider font-bold">
-              INGRÉDIENTS INDUSTRIELS DE RÉFÉRENCE
+            <span className="font-mono text-xs text-[#7A561C] uppercase tracking-wider font-bold">
+              APERÇU DU CATALOGUE AGRO-INDUSTRIEL
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#221510] mt-1">
-              Extraits du Catalogue Technique
+              Dérivés de Cacao Commercialisés
             </h2>
           </div>
           <button
-            onClick={() => onNavigate('catalogue')}
-            className="text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] hover:border-[#C29958] px-4 py-2 rounded-[6px] transition-colors inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+            type="button"
+            onClick={() => onNavigate('agro-industrie')}
+            className="min-h-[44px] text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] hover:border-[#7A561C] px-4 py-2.5 rounded-[6px] transition-colors inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
           >
-            <span>Voir les 9 produits & filtrer</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#C29958]" />
+            <span>Voir les 9 dérivés du catalogue</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[#7A561C]" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {COCOA_PRODUCTS.slice(0, 6).map((product) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -412,32 +272,34 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 5. Appel à l'Action B2B Industriel */}
-      <section className="bg-[#FAF7F2] border border-[#E4DDD3] rounded-[8px] p-8 sm:p-12 text-center space-y-6">
+      {/* 4. Partenariats & Contact */}
+      <section className="bg-[#FAF7F2] border border-[#E4DDD3] rounded-[8px] p-6 sm:p-10 text-center space-y-6">
         <div className="max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center justify-center font-mono text-xs font-bold text-[#C29958] bg-[#221510] px-3.5 py-1.5 rounded-[4px] border border-[#4A2C21] tracking-wider mb-2">
-            AUDIT QA · SLA 48H
+          <div className="inline-flex items-center justify-center font-mono text-xs font-bold text-[#C29958] bg-[#221510] px-3.5 py-1.5 rounded-[4px] border border-[#4A2C21] tracking-wider mb-1">
+            PARTENARIATS & APPELS D'OFFRES B2B
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#221510]">
-            Homologation d'Ingrédients dans vos Lignes de Production
+            Construisons des Partenariats Durables en Côte d'Ivoire et à l'International
           </h2>
-          <p className="font-body text-xs sm:text-sm text-[#5D5753] leading-relaxed">
-            Notre desk export et nos ingénieurs qualité traitent vos demandes de cotation volume (FCL/LCL) et organisent l'expédition d'échantillons d'essais sous 48 heures.
+          <p className="font-body text-xs sm:text-sm text-[#4f4541] leading-relaxed">
+            Que vous recherchiez un approvisionnement fiable en dérivés du cacao, un partenaire technique informatique ou une collaboration stratégique, notre équipe traite votre demande sur notre portail dédié.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button
+            type="button"
             onClick={() => onNavigate('contact')}
-            className="px-6 py-3 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors cursor-pointer border border-[#b08745]"
+            className="min-h-[44px] px-6 py-3 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors cursor-pointer border border-[#b08745]"
           >
-            Déposer une demande de cotation ou échantillon
+            Déposer une demande ou cotation
           </button>
           <button
-            onClick={() => onNavigate('catalogue')}
-            className="px-6 py-3 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] rounded-[6px] hover:bg-[#F8F4EE] transition-colors cursor-pointer"
+            type="button"
+            onClick={() => onNavigate('partenariats')}
+            className="min-h-[44px] px-6 py-3 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] rounded-[6px] hover:bg-[#F8F4EE] transition-colors cursor-pointer"
           >
-            Consulter les 9 fiches techniques
+            Découvrir nos axes de partenariat
           </button>
         </div>
       </section>

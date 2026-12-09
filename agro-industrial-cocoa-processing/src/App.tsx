@@ -2,10 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/home/HomeView';
+import { AboutView } from './components/about/AboutView';
 import { SavoirFaireView } from './components/savoir-faire/SavoirFaireView';
 import { CatalogueView } from './components/catalogue/CatalogueView';
 import { ProductDetailView } from './components/product/ProductDetailView';
 import { QualityView } from './components/quality/QualityView';
+import { TechnologiesView } from './components/technologies/TechnologiesView';
+import { PartnershipsView } from './components/partnerships/PartnershipsView';
+import { NewsView } from './components/news/NewsView';
 import { ContactRfqView } from './components/contact/ContactRfqView';
 import { CoaModal } from './components/modals/CoaModal';
 import { TdsDownloadModal } from './components/modals/TdsDownloadModal';
@@ -18,17 +22,28 @@ import { COCOA_PRODUCTS } from './data/products';
 import { PROCESSING_BATCHES_DATA } from './data/pipelineData';
 import { CocoaProduct, ProcessingBatch } from './types';
 
-// Helper to extract initial route from pathname
 function parseLocation(): { view: string; productId?: string } {
   const path = window.location.pathname.replace(/^\/|\/$/g, '');
-  if (!path || path === 'home') {
+  if (!path || path === 'home' || path === 'accueil') {
     return { view: 'home' };
+  }
+  if (path === 'a-propos') {
+    return { view: 'a-propos' };
+  }
+  if (path === 'agro-industrie' || path === 'catalogue') {
+    return { view: 'agro-industrie' };
+  }
+  if (path === 'technologies') {
+    return { view: 'technologies' };
+  }
+  if (path === 'partenariats') {
+    return { view: 'partenariats' };
+  }
+  if (path === 'actualites') {
+    return { view: 'actualites' };
   }
   if (path === 'savoir-faire') {
     return { view: 'savoir-faire' };
-  }
-  if (path === 'catalogue') {
-    return { view: 'catalogue' };
   }
   if (path.startsWith('produit/')) {
     const id = path.split('/')[1];
@@ -44,61 +59,86 @@ function parseLocation(): { view: string; productId?: string } {
   if (path === 'contact' || path === 'rfq') {
     return { view: 'contact' };
   }
-  // Route non reconnue : afficher la vue 404 dédiée
   return { view: 'not-found' };
 }
 
-// Métadonnées SEO par page
 function getPageMeta(view: string, productId?: string): { title: string; description: string } {
   if (view === 'not-found') {
     return {
-      title: 'Page introuvable (404) | Agro-Industrial Cocoa Processing',
+      title: 'Page introuvable (404) | LEB-TIC SARL',
       description:
-        'La page demandée est introuvable. Accédez au catalogue technique des dérivés de cacao purs ou contactez notre équipe commerciale.',
+        "La page demandée est introuvable. Accédez au pôle Agro-industrie ou au pôle Technologies de LEB-TIC SARL.",
+    };
+  }
+  if (view === 'a-propos') {
+    return {
+      title: 'À propos de LEB-TIC SARL | Agro-industrie Cacao & Technologies',
+      description:
+        "Découvrez LEB-TIC SARL, entreprise ivoirienne opérant dans le négoce de dérivés du cacao (beurre, masse, poudre) et les solutions technologiques B2B.",
+    };
+  }
+  if (view === 'agro-industrie' || view === 'catalogue') {
+    return {
+      title: 'Agro-industrie : Catalogue des Dérivés du Cacao (9 Références) | LEB-TIC SARL',
+      description:
+        'Négoce, approvisionnement et distribution de beurre de cacao, masse de cacao et poudre de cacao via notre réseau de partenaires industriels.',
+    };
+  }
+  if (view === 'technologies') {
+    return {
+      title: 'Technologies : Conseil, Ingénierie IT, Infrastructures & Cybersécurité | LEB-TIC SARL',
+      description:
+        "Accompagnement des organisations dans leurs projets informatiques et numériques : conseil, ingénierie logicielle, infrastructures et cybersécurité.",
+    };
+  }
+  if (view === 'partenariats') {
+    return {
+      title: 'Partenariats Industriels & Technologiques | LEB-TIC SARL',
+      description:
+        'Réseau de fournisseurs, partenaires industriels cacao, acheteurs internationaux et intégrateurs technologiques avec LEB-TIC SARL.',
+    };
+  }
+  if (view === 'actualites') {
+    return {
+      title: 'Actualités & Repères Sectoriels Cacao & TIC | LEB-TIC SARL',
+      description:
+        'Notes de veille et actualités sur le négoce des dérivés du cacao, la conformité EUDR et les enjeux de cybersécurité et infrastructures IT.',
     };
   }
   if (view === 'savoir-faire') {
     return {
-      title: 'Savoir-Faire & Traçabilité EUDR 2023/1115 | Agro-Industrial Cocoa',
+      title: 'Chaîne de Valeur & Standards Partenaires Cacao | LEB-TIC SARL',
       description:
-        'Procédé industriel en 6 étapes : nettoyage, torréfaction, mouture, pressage 450 bars et micronisation alpine. Traçabilité polygonale GPS par lot de cacao certifié.',
-    };
-  }
-  if (view === 'catalogue') {
-    return {
-      title: 'Catalogue des Dérivés de Cacao Purs (9 Ingrédients B2B) | Agro-Industrial Cocoa',
-      description:
-        'Catalogue technique complet : beurres naturels PPP, beurres désodorisés, poudres naturelles et alcalinisées, masses pures et tourteaux de cacao pour industriels.',
+        "Étapes industrielles de transformation suivies auprès de nos partenaires et exigences de traçabilité des lots de dérivés du cacao.",
     };
   }
   if (view === 'produit' && productId) {
     const product = COCOA_PRODUCTS.find((p) => p.id === productId || p.slug === productId);
     if (product) {
       return {
-        title: `${product.name} | Spécifications B2B & TDS`,
-        description: `Spécifications techniques industrielles pour ${product.name} : matière grasse, acidité libre FFA, microbiologie et fiches TDS/CoA téléchargeables.`,
+        title: `${product.name} | Spécifications B2B & TDS — LEB-TIC SARL`,
+        description: `Spécifications techniques pour ${product.name} (négoce et distribution LEB-TIC SARL) : matière grasse, FFA/pH, conditionnements et fiche technique TDS.`,
       };
     }
   }
   if (view === 'qualite') {
     return {
-      title: 'Qualité, Laboratoire ISO 17025 & Certifications | Agro-Industrial Cocoa',
+      title: 'Exigences Qualité & Normes Partenaires Cacao | LEB-TIC SARL',
       description:
-        'Analyses de pointe : dosage cadmium par ICP-MS (UE 488/2014), dépistage Salmonella PCR 2x375g. Certifications FSSC 22000, Rainforest Alliance, Halal et Casher.',
+        'Cadre qualité, normes analytiques et certifications exigées auprès de notre réseau de fournisseurs et partenaires industriels.',
     };
   }
   if (view === 'contact') {
     return {
-      title: 'Demande de Cotation B2B (RFQ) & Échantillons R&D | Agro-Industrial Cocoa',
+      title: 'Contact, Cotation B2B (RFQ) & Projets TIC | LEB-TIC SARL',
       description:
-        'Formulaire de cotation industrielle spot ou contrat annuel, et demande d’échantillons R&D (250g, 500g, 1kg). Réponse technique garantie sous 24 à 48 heures.',
+        'Demandez une cotation pour vos approvisionnements en dérivés de cacao, soumettez un projet informatique ou proposez un partenariat à LEB-TIC SARL.',
     };
   }
-  // Accueil par défaut
   return {
-    title: 'Transformation Industrielle du Cacao B2B | Agro-Industrial Cocoa Processing',
+    title: 'LEB-TIC SARL | Négoce de Dérivés du Cacao & Solutions Technologiques',
     description:
-      'Unité industrielle intégrée à San Pedro (Côte d’Ivoire) et hub logistique au Havre. Fournisseur B2B de dérivés de cacao de haute précision certifiés FSSC 22000 et conformes EUDR.',
+      "LEB-TIC SARL : négoce, approvisionnement et distribution de dérivés du cacao (beurre, masse, poudre) et conseil, ingénierie informatique, infrastructures et cybersécurité en Côte d'Ivoire.",
   };
 }
 
@@ -108,6 +148,7 @@ export default function App() {
   const [selectedProductId, setSelectedProductId] = useState<string>(
     initialRoute.productId || COCOA_PRODUCTS[0].id
   );
+  const [contactRequestType, setContactRequestType] = useState<string>('quote');
 
   // Panier RFQ initialisé depuis localStorage ou vide par défaut ([])
   const [selectedRfqProductIds, setSelectedRfqProductIds] = useState<string[]>(() => {
@@ -185,17 +226,34 @@ export default function App() {
   }, [currentView, selectedProductId]);
 
   // Navigation handler with URL pushState
-  const navigateTo = (view: string, productId?: string) => {
+  const navigateTo = (
+    view: string,
+    productId?: string,
+    options?: { contactType?: string }
+  ) => {
+    let normalizedView = view;
+    if (view === 'catalogue') normalizedView = 'agro-industrie';
+
     let targetPath = '/';
-    if (view === 'savoir-faire') targetPath = '/savoir-faire';
-    else if (view === 'catalogue') targetPath = '/catalogue';
-    else if (view === 'produit' && productId) targetPath = `/produit/${productId}`;
-    else if (view === 'qualite') targetPath = '/qualite';
-    else if (view === 'contact') targetPath = '/contact';
-    else if (view === 'not-found') targetPath = '/404';
+    if (normalizedView === 'a-propos') targetPath = '/a-propos';
+    else if (normalizedView === 'agro-industrie') targetPath = '/agro-industrie';
+    else if (normalizedView === 'technologies') targetPath = '/technologies';
+    else if (normalizedView === 'partenariats') targetPath = '/partenariats';
+    else if (normalizedView === 'actualites') targetPath = '/actualites';
+    else if (normalizedView === 'savoir-faire') targetPath = '/savoir-faire';
+    else if (normalizedView === 'produit' && productId) targetPath = `/produit/${productId}`;
+    else if (normalizedView === 'qualite') targetPath = '/qualite';
+    else if (normalizedView === 'contact') targetPath = '/contact';
+    else if (normalizedView === 'not-found') targetPath = '/404';
+
+    if (options?.contactType) {
+      setContactRequestType(options.contactType);
+    } else if (normalizedView === 'contact' && selectedRfqProductIds.length > 0) {
+      setContactRequestType('quote');
+    }
 
     window.history.pushState(null, '', targetPath);
-    setCurrentView(view);
+    setCurrentView(normalizedView);
     if (productId) {
       setSelectedProductId(productId);
     }
@@ -232,12 +290,6 @@ export default function App() {
     setCoaModalOpen(true);
   };
 
-  const handleOpenGeneralCoa = () => {
-    setCoaProduct(COCOA_PRODUCTS[0]);
-    setCoaBatch(PROCESSING_BATCHES_DATA[0]);
-    setCoaModalOpen(true);
-  };
-
   const handleOpenTdsModal = (product: CocoaProduct) => {
     setTdsProduct(product);
     setTdsModalOpen(true);
@@ -249,18 +301,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#fdf9f3] text-[#1c1c18] flex flex-col font-body pb-16 md:pb-0">
-      {/* 1. Header with corporate navigation and actions */}
+      {/* 1. En-tête à 7 entrées LEB-TIC SARL */}
       <Header
         currentView={currentView}
         onNavigate={navigateTo}
         onOpenRfq={() => navigateTo('contact')}
-        onOpenCoa={handleOpenGeneralCoa}
         rfqItemsCount={selectedRfqProductIds.length}
       />
 
-      {/* 2. Main Page Content Container */}
+      {/* 2. Contenu Principal */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        {/* Page 1: Accueil B2B */}
         {currentView === 'home' && (
           <HomeView
             onNavigate={navigateTo}
@@ -270,7 +320,25 @@ export default function App() {
           />
         )}
 
-        {/* Page 2: Savoir-faire & Traçabilité EUDR */}
+        {currentView === 'a-propos' && <AboutView onNavigate={navigateTo} />}
+
+        {(currentView === 'agro-industrie' || currentView === 'catalogue') && (
+          <CatalogueView
+            onOpenSpecs={handleOpenSpecsForProduct}
+            onOpenTdsModal={handleOpenTdsModal}
+            onToggleRfq={handleToggleRfq}
+            onSelectProduct={(id) => navigateTo('produit', id)}
+            onNavigate={navigateTo}
+            selectedRfqProductIds={selectedRfqProductIds}
+          />
+        )}
+
+        {currentView === 'technologies' && <TechnologiesView onNavigate={navigateTo} />}
+
+        {currentView === 'partenariats' && <PartnershipsView onNavigate={navigateTo} />}
+
+        {currentView === 'actualites' && <NewsView onNavigate={navigateTo} />}
+
         {currentView === 'savoir-faire' && (
           <SavoirFaireView
             onOpenCoaForBatch={handleOpenCoaForBatch}
@@ -278,22 +346,10 @@ export default function App() {
           />
         )}
 
-        {/* Page 3: Catalogue Produits (9) */}
-        {currentView === 'catalogue' && (
-          <CatalogueView
-            onOpenSpecs={handleOpenSpecsForProduct}
-            onOpenTdsModal={handleOpenTdsModal}
-            onToggleRfq={handleToggleRfq}
-            onSelectProduct={(id) => navigateTo('produit', id)}
-            selectedRfqProductIds={selectedRfqProductIds}
-          />
-        )}
-
-        {/* Page 4: Fiche Produit Type */}
         {currentView === 'produit' && (
           <ProductDetailView
             productId={selectedProductId}
-            onBack={() => navigateTo('catalogue')}
+            onBack={() => navigateTo('agro-industrie')}
             onOpenTdsModal={handleOpenTdsModal}
             onToggleRfq={handleToggleRfq}
             onSelectProduct={(id) => navigateTo('produit', id)}
@@ -301,37 +357,37 @@ export default function App() {
           />
         )}
 
-        {/* Page 5: Qualité & Conformité */}
         {currentView === 'qualite' && (
           <QualityView
-            onOpenCoa={handleOpenGeneralCoa}
+            onOpenCoa={() => {
+              setCoaProduct(COCOA_PRODUCTS[0]);
+              setCoaBatch(PROCESSING_BATCHES_DATA[0]);
+              setCoaModalOpen(true);
+            }}
             onNavigate={navigateTo}
           />
         )}
 
-        {/* Page 6: Demande de Cotation RFQ & Contact */}
         {currentView === 'contact' && (
           <ContactRfqView
             selectedProducts={selectedProductsForRfq}
             onRemoveFromRfq={handleRemoveFromRfq}
             onAddProductToRfq={handleAddProductToRfq}
+            initialRequestType={contactRequestType as any}
           />
         )}
 
-        {/* Page 404: Ressource introuvable */}
-        {currentView === 'not-found' && (
-          <NotFoundView onNavigate={navigateTo} />
-        )}
+        {currentView === 'not-found' && <NotFoundView onNavigate={navigateTo} />}
       </main>
 
-      {/* 3. Corporate Agro-Industrial Footer */}
+      {/* 3. Pied de page LEB-TIC SARL */}
       <Footer
         onNavigate={navigateTo}
         onOpenTerms={() => setTermsModalOpen(true)}
         onOpenPrivacy={() => setPrivacyModalOpen(true)}
       />
 
-      {/* 4. Official Certificate of Analysis (CoA) Modal */}
+      {/* 4. Modales Documentaires & Légales */}
       <CoaModal
         isOpen={coaModalOpen}
         onClose={() => setCoaModalOpen(false)}
@@ -339,29 +395,19 @@ export default function App() {
         batch={coaBatch}
       />
 
-      {/* 5. Lead-Gated Technical Data Sheet (TDS) Download Modal */}
       <TdsDownloadModal
         isOpen={tdsModalOpen}
         onClose={() => setTdsModalOpen(false)}
         product={tdsProduct}
       />
 
-      {/* 6. Conditions Générales de Vente B2B Modal */}
-      <TermsModal
-        isOpen={termsModalOpen}
-        onClose={() => setTermsModalOpen(false)}
-      />
+      <TermsModal isOpen={termsModalOpen} onClose={() => setTermsModalOpen(false)} />
 
-      {/* 7. Politique de Confidentialité Modal */}
-      <PrivacyModal
-        isOpen={privacyModalOpen}
-        onClose={() => setPrivacyModalOpen(false)}
-      />
+      <PrivacyModal isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} />
 
-      {/* 8. Bandeau discret de gestion des cookies avec choix explicite */}
+      {/* 5. Bandeau cookies & barre mobile */}
       <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} />
 
-      {/* 9. Barre d'action fixe sur smartphone (< 768px) */}
       <MobileStickyBar
         onOpenRfq={() => navigateTo('contact')}
         rfqItemsCount={selectedRfqProductIds.length}

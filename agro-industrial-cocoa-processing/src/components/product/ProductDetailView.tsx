@@ -39,16 +39,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   return (
     <div className="space-y-12">
       {/* 1. Breadcrumb & Navigation */}
-      <nav aria-label="Fil d'Ariane" className="flex items-center gap-2 text-xs font-mono text-[#5D5753]">
+      <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#5D5753]">
         <button
           onClick={onBack}
-          className="hover:text-[#221510] inline-flex items-center gap-1 transition-colors cursor-pointer"
+          className="min-h-[44px] hover:text-[#221510] inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span>Catalogue Dérivés</span>
         </button>
         <span>/</span>
-        <span className="uppercase text-[#817470]">
+        <span className="uppercase text-[#57534E]">
           {product.category === 'beurres'
             ? 'Beurres de Cacao'
             : product.category === 'poudres'
@@ -74,7 +74,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               {product.industry.map((ind) => (
                 <span
                   key={ind}
-                  className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-[#221510]/85 text-[#C29958] backdrop-blur-xs border border-[#4A2C21]"
+                  className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-[#221510] text-[#C29958] border border-[#4A2C21]"
                 >
                   {ind === 'cosmetique' ? 'Cosmétique' : 'Agroalimentaire'}
                 </span>
@@ -103,7 +103,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         {/* Right: Synthesis & Purchasing Specs */}
         <div className="lg:col-span-7 space-y-5">
           <div className="border-b border-[#E4DDD3] pb-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#C29958] font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#7A561C] font-bold">
               <span>RÉFÉRENCE ARTICLE : {product.id.toUpperCase()}</span>
               <span>·</span>
               <span>{product.origin}</span>
@@ -160,7 +160,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               onClick={() => onToggleRfq(product)}
-              className={`py-3 px-6 text-xs font-display font-bold uppercase tracking-wider rounded-[6px] transition-colors flex items-center justify-center gap-2 cursor-pointer border ${
+              className={`min-h-[44px] py-3 px-6 text-xs font-display font-bold uppercase tracking-wider rounded-[6px] transition-colors flex items-center justify-center gap-2 cursor-pointer border ${
                 isAddedToRfq
                   ? 'bg-[#2E5A36] text-[#FFFFFF] border-[#2E5A36]'
                   : 'bg-[#C29958] text-[#221510] border-[#b08745] hover:bg-[#b08745]'
@@ -181,9 +181,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             <button
               onClick={() => onOpenTdsModal(product)}
-              className="py-3 px-5 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] rounded-[6px] hover:border-[#C29958] hover:bg-[#FAF7F2] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[44px] py-3 px-5 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] rounded-[6px] hover:border-[#C29958] hover:bg-[#FAF7F2] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <FileText className="w-4 h-4 text-[#C29958]" />
+              <FileText className="w-4 h-4 text-[#7A561C]" />
               <span>Télécharger la Fiche Technique (TDS)</span>
             </button>
           </div>
@@ -196,7 +196,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <div className="flex border-b border-[#E4DDD3] gap-4 overflow-x-auto text-xs font-display font-bold uppercase tracking-wider">
           <button
             onClick={() => setActiveTab('physicochemical')}
-            className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] py-2.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'physicochemical'
                 ? 'border-[#C29958] text-[#221510]'
                 : 'border-transparent text-[#5D5753] hover:text-[#221510]'
@@ -206,7 +206,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('microbiology')}
-            className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] py-2.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'microbiology'
                 ? 'border-[#C29958] text-[#221510]'
                 : 'border-transparent text-[#5D5753] hover:text-[#221510]'
@@ -216,7 +216,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('packaging')}
-            className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] py-2.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'packaging'
                 ? 'border-[#C29958] text-[#221510]'
                 : 'border-transparent text-[#5D5753] hover:text-[#221510]'
@@ -226,7 +226,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('applications')}
-            className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] py-2.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'applications'
                 ? 'border-[#C29958] text-[#221510]'
                 : 'border-transparent text-[#5D5753] hover:text-[#221510]'
@@ -401,7 +401,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </h3>
           <button
             onClick={onBack}
-            className="text-xs font-display font-semibold uppercase text-[#C29958] hover:text-[#221510] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] text-xs font-display font-semibold uppercase text-[#7A561C] hover:text-[#221510] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <span>Voir tout le catalogue</span>
             <span aria-hidden="true">→</span>

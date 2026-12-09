@@ -1,0 +1,32 @@
+# LEB-TIC SARL
+
+> Entreprise ivoirienne bi-pôle opérant dans le négoce et la distribution de produits dérivés du cacao ainsi que dans les technologies de l'information et de la communication (TIC).
+
+## Identité & Positionnement
+- Raison sociale : LEB-TIC SARL
+- Pays d'origine : Côte d'Ivoire
+- Portée : Marchés locaux, Afrique de l'Ouest et marchés internationaux
+
+## Pôle 1 : Agro-industrie (Négoce & Distribution de Dérivés du Cacao)
+- Activité actuelle : Approvisionnement, achat-vente, commercialisation et distribution de produits dérivés du cacao en s'appuyant sur un réseau de fournisseurs et de partenaires industriels qualifiés.
+- Orientation à moyen terme : Développement progressif vers la transformation industrielle.
+- Familles de produits distribuées (9 références techniques au catalogue) :
+  - Beurres de cacao (Naturel Pure Pression PPP, Désodorisé blanc raffiné, Cosmétique INCI Theobroma Cacao Seed Butter)
+  - Poudres de cacao (Naturelle 10-12%, Alcalinisée 10-12%, Alcalinisée haute teneur en matière grasse 20-22%)
+  - Masses de cacao et tourteaux (Masse de cacao alimentaire 52-54%, Masse de cacao cosmétique, Tourteau de cacao)
+
+## Pôle 2 : Technologies (TIC)
+- Conseil & stratégie numérique (audit SI, schémas directeurs, accompagnement au changement)
+- Ingénierie informatique & développement de solutions métier sur mesure
+- Infrastructures technologiques (réseaux, systèmes, cloud/serveurs, continuité d'activité)
+- Cybersécurité (audits de sécurité, durcissement d'infrastructures, protection des données)
+- Support & évolution des solutions déployées
+
+## Plan du site (7 sections principales)
+- `/` : Accueil bi-pôle (présentation LEB-TIC SARL et orientation vers Agro-industrie ou Technologies)
+- `/a-propos` : À propos de LEB-TIC SARL, trajectoire industrielle et gouvernance
+- `/agro-industrie` : Catalogue des 9 dérivés du cacao, filtres combinatoires, vue comparateur et demande d'échantillons/cotation
+- `/technologies` : Offre complète de conseil, ingénierie, infrastructures et cybersécurité
+- `/partenariats` : Écosystème de fournisseurs, partenaires industriels, distributeurs et intégrateurs TIC
+- `/actualites` : Veille sectorielle cacao/EUDR et technologies
+- `/contact` : Portail unifié de demande de cotation cacao (RFQ), projets TIC, partenariats et suivi de dossier (`RFQ-AAAA-XXXXXX`)

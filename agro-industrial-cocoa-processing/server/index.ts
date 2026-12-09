@@ -46,6 +46,10 @@ const docQuerySchema = z.object({
   inline: z.enum(['true', 'false']).optional(),
 });
 
+const statusRefParamsSchema = z.object({
+  ref: z.string().trim().regex(/^RFQ-\d{4}-\d{6}$/, 'Format de référence RFQ invalide'),
+});
+
 // Point de terminaison principal RFQ & Contact (avec Rate Limiting anti-DDoS / Brute-force)
 app.post(['/api/rfq', '/api/contact'], async (req, res) => {
   const clientIp = getClientIp(req);
@@ -67,6 +71,45 @@ app.post(['/api/rfq', '/api/contact'], async (req, res) => {
 
   const result = await processRfqSubmission(req.body, clientIp);
   res.status(result.statusCode).json(result.body);
+});
+
+// Consultation publique minimaliste du statut d'un dossier RFQ (aucune fuite PII)
+app.get('/api/rfq/status/:ref', (req, res) => {
+  const clientIp = getClientIp(req);
+  const limitCheck = rateLimiter.check('status', clientIp, RATE_LIMIT_RULES.STATUS_LOOKUP);
+
+  res.setHeader('X-RateLimit-Limit', limitCheck.limit);
+  res.setHeader('X-RateLimit-Remaining', limitCheck.remaining);
+  res.setHeader('X-RateLimit-Reset', Math.ceil(limitCheck.resetTimeMs / 1000));
+
+  if (!limitCheck.allowed) {
+    res.setHeader('Retry-After', limitCheck.retryAfterSeconds);
+    return res.status(429).json({
+      success: false,
+      error: 'Too Many Requests',
+      message: limitCheck.message,
+      retryAfterSeconds: limitCheck.retryAfterSeconds,
+    });
+  }
+
+  const normalizedRef = String(req.params.ref || '').trim().toUpperCase();
+  const parsedParams = statusRefParamsSchema.safeParse({ ref: normalizedRef });
+  if (!parsedParams.success) {
+    return res.status(400).json({ success: false, message: 'Format de référence RFQ invalide.' });
+  }
+
+  const lead = getLeadById(parsedParams.data.ref);
+  if (!lead) {
+    return res.status(404).json({ success: false, message: 'Dossier introuvable.' });
+  }
+
+  return res.json({
+    success: true,
+    reference: lead.id,
+    status: lead.status,
+    createdAt: lead.created_at,
+    isSample: Boolean(lead.is_sample_request),
+  });
 });
 
 // Middleware de sécurité administrative : protège toutes les routes /api/leads* avec Rate Limiting anti-bruteforce

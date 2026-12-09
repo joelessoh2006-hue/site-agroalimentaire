@@ -86,6 +86,10 @@ export async function processRfqSubmission(
   const orderVolume =
     validatedData.requestType === 'sample'
       ? `Échantillon R&D ${validatedData.sampleSize || '500g'}`
+      : validatedData.requestType === 'tech_project'
+      ? 'Projet Technologies (TIC)'
+      : validatedData.requestType === 'partnership'
+      ? 'Proposition de Partenariat'
       : validatedData.targetVolume || '';
 
   const leadRecord: B2BLeadRecord = {
@@ -97,12 +101,12 @@ export async function processRfqSubmission(
     phone: validatedData.contactPhone || '',
     country: validatedData.country,
     incoterm: validatedData.incoterm || '',
-    products_requested: JSON.stringify(validatedData.selectedProductIds),
+    products_requested: JSON.stringify(validatedData.selectedProductIds || []),
     order_volume: orderVolume,
     is_sample_request: isSample,
     status: 'nouveau',
     vat_number: validatedData.vatNumber || '',
-    destination_port: validatedData.destinationPort,
+    destination_port: validatedData.destinationPort || '',
     project_description: validatedData.projectDescription || '',
     ip_address: clientIp || '127.0.0.1',
     request_type: validatedData.requestType,

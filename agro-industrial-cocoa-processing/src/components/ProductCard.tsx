@@ -28,7 +28,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     onToggleRfq(product);
   };
 
-  // Format de conditionnement court et net (zéro troncature)
   const getPackagingShort = () => {
     if (Array.isArray(product.packaging) && product.packaging.length > 0) {
       const raw = product.packaging[0]?.format.toLowerCase() || '';
@@ -42,9 +41,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     return 'Carton export 25 kg';
   };
 
-  // Grille 2×2 style Barry Callebaut :
-  // Ligne 1 : Matière Grasse (MG) | Acidité Libre (FFA) ou pH
-  // Ligne 2 : Point de fusion ou Finesse | Format Conditionnement
   const getGridSpecs = () => {
     const packaging = getPackagingShort();
 
@@ -74,9 +70,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     ];
   };
 
-  const gridSpecs = getGridSpecs();
+  const getColorSwatch = (): { hex: string; label: string } => {
+    const id = product.id.toLowerCase();
+    if (id.includes('desodorise')) return { hex: '#F5EFE0', label: 'Ivoire pâle' };
+    if (id.includes('cosmetique') && id.includes('beurre')) return { hex: '#EAD79D', label: 'Beurre doré clair' };
+    if (id.includes('beurre')) return { hex: '#E5C470', label: 'Jaune ambré naturel' };
+    if (id.includes('naturelle')) return { hex: '#9C6B43', label: 'Brun naturel' };
+    if (id.includes('10-12')) return { hex: '#6B3421', label: 'Acajou alcalinisé' };
+    if (id.includes('20-22')) return { hex: '#4A2016', label: 'Brun acajou riche' };
+    if (id.includes('tourteau')) return { hex: '#5C3A28', label: 'Brun foncé pressé' };
+    return { hex: '#2E1A12', label: 'Brun chocolat sombre' };
+  };
 
-  // Catégorie en petites capitales discrètes
+  const gridSpecs = getGridSpecs();
+  const swatch = getColorSwatch();
+
   const getCategoryLabel = () => {
     switch (product.category) {
       case 'beurres':
@@ -84,7 +92,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       case 'poudres':
         return 'POUDRES DE CACAO MICRONISÉES';
       case 'masses':
-        return 'MASSES & LIQUEURS PURES';
+        return 'MASSES & TOURTEAUX DE CACAO';
       default:
         return 'DÉRIVÉS DE CACAO PURS';
     }
@@ -93,10 +101,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       onClick={handleCardClick}
-      className="bg-white rounded-xl border border-[#E4DDD3]/80 overflow-hidden flex flex-col justify-between hover:border-[#C29958] transition-all duration-200 group cursor-pointer shadow-xs hover:shadow-sm"
+      className="bg-white rounded-xl border border-[#E4DDD3]/80 overflow-hidden flex flex-col justify-between hover:border-[#7A561C] transition-colors group cursor-pointer"
     >
       <div>
-        {/* Visual Header with Compact Monospace Application Badge */}
         <div className="relative h-48 sm:h-52 w-full bg-[#FAF7F2] overflow-hidden border-b border-[#E4DDD3]/40">
           <ProductImage
             src={product.image_url}
@@ -105,7 +112,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             category={product.category}
           />
 
-          {/* Badge discret du secteur d'application en JetBrains Mono text-[10px] */}
           <div className="absolute top-3 right-3 flex items-center gap-1.5 pointer-events-none">
             {product.industry.map((ind) => (
               <span
@@ -122,24 +128,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </div>
 
-        {/* Content Body with Generous Padding */}
         <div className="p-6 space-y-4">
-          {/* Category in muted bronze small-caps + Product Title in chocolate black */}
-          <div className="space-y-1">
-            <span className="font-mono text-[10px] font-bold text-[#9C7336] uppercase tracking-wider block">
-              {getCategoryLabel()}
-            </span>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold text-[#7A561C] uppercase tracking-wider">
+                {getCategoryLabel()}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#57534E]">
+                <span
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 rounded-[3px] border border-[#221510]/25 shrink-0"
+                  style={{ backgroundColor: swatch.hex }}
+                />
+                <span>{swatch.label}</span>
+              </span>
+            </div>
             <h3 className="font-display text-lg font-semibold text-[#1C1917] leading-snug group-hover:text-[#4A2C21] transition-colors">
               {product.name}
             </h3>
           </div>
 
-          {/* Restructuration des spécifications en grille 2×2 (style Barry Callebaut) */}
           <div className="rounded-xl bg-[#FAF7F2] p-3.5 border border-[#E4DDD3]/60">
             <div className="grid grid-cols-2 gap-y-3 gap-x-4">
               {gridSpecs.map((spec, idx) => (
                 <div key={idx} className="space-y-0.5">
-                  <span className="block text-[11px] text-[#78716C] leading-none">
+                  <span className="block text-[11px] text-[#57534E] leading-none">
                     {spec.label}
                   </span>
                   <span className="block font-mono text-sm text-[#1C1917] font-semibold leading-tight">
@@ -152,19 +165,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Épuration du bas de carte (Call To Action sobre et équilibré) */}
       <div className="px-6 pb-5 pt-2 flex items-center justify-between border-t border-[#E4DDD3]/40">
-        <span className="text-xs text-[#78716C] group-hover:text-[#1C1917] transition-colors font-medium">
+        <span className="text-xs text-[#57534E] group-hover:text-[#1C1917] transition-colors font-medium">
           Détails techniques →
         </span>
 
         <button
           type="button"
           onClick={handleRfqClick}
-          className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer border ${
+          className={`min-h-[44px] px-3.5 py-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer border ${
             isAddedToRfq
               ? 'bg-[#2E5A36] text-white border-[#2E5A36]'
-              : 'bg-[#221510] text-white border-[#221510] hover:bg-[#C29958] hover:border-[#C29958]'
+              : 'bg-[#221510] text-white border-[#221510] hover:bg-[#C29958] hover:border-[#C29958] hover:text-[#221510]'
           }`}
         >
           {isAddedToRfq ? 'Ajouté ✓' : '+ Devis RFQ'}

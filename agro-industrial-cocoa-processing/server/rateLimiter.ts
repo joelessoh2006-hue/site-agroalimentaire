@@ -33,6 +33,13 @@ export const RATE_LIMIT_RULES = {
     message:
       "Nombre excessif de requêtes d'administration pour cette adresse IP (maximum 10 par tranche de 15 minutes). Accès temporairement suspendu.",
   } satisfies RateLimitRule,
+
+  // Consultation publique du statut d'un dossier RFQ (20 requêtes / minute)
+  STATUS_LOOKUP: {
+    windowMs: 60 * 1000,
+    maxRequests: 20,
+    message: 'Trop de vérifications de statut effectuées. Veuillez patienter 60 secondes.',
+  } satisfies RateLimitRule,
 };
 
 // Stockage en mémoire des compteurs d'IPs par scope
@@ -124,6 +131,7 @@ class MemoryRateLimiter {
       let rule = RATE_LIMIT_RULES.RFQ_SUBMISSION;
       if (scope === 'docs') rule = RATE_LIMIT_RULES.DOCS_DOWNLOAD;
       if (scope === 'admin') rule = RATE_LIMIT_RULES.ADMIN_ACCESS;
+      if (scope === 'status') rule = RATE_LIMIT_RULES.STATUS_LOOKUP;
       const windowStart = now - rule.windowMs;
 
       for (const [ip, client] of store.entries()) {
@@ -149,25 +157,26 @@ export const rateLimiter = new MemoryRateLimiter();
  * Extrait l'adresse IP cliente de manière fiable
  */
 export function getClientIp(req: IncomingMessage | { headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string }; ip?: string }): string {
-  // Support Express req.ip
+  // Support Express req.ip (géré par app.set('trust proxy') si activé)
   if ('ip' in req && typeof req.ip === 'string' && req.ip) {
     return normalizeIp(req.ip);
   }
 
-  // Header standard x-forwarded-for (ex: Cloudflare, proxies, load balancers)
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    const firstIp = forwarded.split(',')[0].trim();
-    if (firstIp) return normalizeIp(firstIp);
+  // N'accepter les en-têtes proxy que si TRUST_PROXY est explicitement activé (anti IP-spoofing)
+  if (process.env.TRUST_PROXY === 'true') {
+    const forwarded = req.headers['x-forwarded-for'];
+    if (typeof forwarded === 'string' && forwarded.length > 0) {
+      const firstIp = forwarded.split(',')[0].trim();
+      if (firstIp) return normalizeIp(firstIp);
+    }
+
+    const realIp = req.headers['x-real-ip'];
+    if (typeof realIp === 'string' && realIp.trim().length > 0) {
+      return normalizeIp(realIp.trim());
+    }
   }
 
-  // Header x-real-ip (Nginx)
-  const realIp = req.headers['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim().length > 0) {
-    return normalizeIp(realIp.trim());
-  }
-
-  // Socket IP
+  // Socket IP réelle par défaut
   const socketAddress = 'socket' in req && req.socket ? req.socket.remoteAddress : undefined;
   if (typeof socketAddress === 'string') {
     return normalizeIp(socketAddress);

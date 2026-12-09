@@ -1,24 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-  --font-display: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-  --font-title: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-title: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
+  /* Pôle Agro-industrie (Cacao) */
   --color-roasted-noir: #221510;
   --color-cocoa-core: #4A2C21;
   --color-harvest-bronze: #C29958;
+  --color-agro-bronze-aa: #7A561C;
   --color-cream-substrate: #F8F4EE;
   --color-border-neutral: #E4DDD3;
   --color-status-certified: #2E5A36;
-  --color-spec-code-gray: #5D5753;
+  --color-spec-code-gray: #57534E;
   --color-surface: #fdf9f3;
+
+  /* Pôle Technologies (TIC) */
+  --color-tech-slate: #0F172A;
+  --color-tech-steel: #1E3A5F;
+  --color-tech-surface: #F4F7FA;
 }
 
 html, body {
-  font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   background-color: #fdf9f3;
   color: #1c1c18;
 }
@@ -28,12 +35,12 @@ button, input, select, textarea {
 }
 
 .font-display, .font-title {
-  font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   letter-spacing: -0.02em;
 }
 
 .font-body {
-  font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 }
 
 .font-mono {
@@ -53,6 +60,5 @@ button, input, select, textarea {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C29958;
+  background: #7A561C;
 }
-
