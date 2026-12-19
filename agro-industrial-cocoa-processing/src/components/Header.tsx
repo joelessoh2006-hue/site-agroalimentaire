@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({
             LEB-TIC
           </span>
           <span className="hidden sm:block text-[10px] font-mono text-[#7A561C] font-semibold tracking-widest uppercase">
-            Agro-industrie & Technologies · Côte d'Ivoire
+            Agro-industrie & Technologies
           </span>
         </button>
 
