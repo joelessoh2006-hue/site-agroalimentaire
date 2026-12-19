@@ -1,6 +1,6 @@
 import React from 'react';
 import { CocoaDerivative, ProcessingBatch, CocoaProduct } from '../types';
-import { Printer, X, Download, CheckCircle2 } from 'lucide-react';
+import { Printer, X, Download } from 'lucide-react';
 
 interface CoaModalProps {
   isOpen: boolean;
@@ -74,12 +74,6 @@ export const CoaModal: React.FC<CoaModalProps> = ({
         <div className="text-center space-y-2 border-b border-[#E4DDD3] pb-6">
           <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#221510]">
             AGRO-INDUSTRIAL COCOA PROCESSING GROUP
-          </div>
-          <div className="font-mono text-xs text-[#5D5753]">
-            Laboratoire Central de Contrôle Qualité · Accréditation ISO/IEC 17025:2017
-          </div>
-          <div className="text-[11px] text-[#817470]">
-            Zone Industrielle Portuaire · San Pedro, Côte d'Ivoire · Enregistrement FDA #184920184
           </div>
         </div>
 
@@ -215,7 +209,7 @@ export const CoaModal: React.FC<CoaModalProps> = ({
         </div>
 
         {/* Laboratory Signature & Stamp */}
-        <div className="pt-6 border-t border-[#E4DDD3] grid grid-cols-2 gap-8 text-xs">
+        <div className="pt-6 border-t border-[#E4DDD3] text-xs">
           <div>
             <div className="font-display font-bold uppercase tracking-wider text-[#221510]">
               Attestation du Responsable Qualité
@@ -223,19 +217,6 @@ export const CoaModal: React.FC<CoaModalProps> = ({
             <p className="text-[#5D5753] text-[11px] mt-1 leading-relaxed">
               Nous certifions que le produit désigné ci-dessus a été échantillonné et analysé selon les règles du Codex Alimentarius, les directives de l'UE et les pharmacopées internationales.
             </p>
-          </div>
-
-          <div className="border border-[#E4DDD3] rounded-[6px] p-3 bg-[#FCFAF7] text-center space-y-1">
-            <div className="font-mono text-[10px] text-[#C29958] font-bold">
-              SCEAU D'AUTHENTICITÉ DIGITALE
-            </div>
-            <div className="font-mono text-xs font-bold text-[#2E5A36] flex items-center justify-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>FSSC 22000 AUDITED & VALIDATED</span>
-            </div>
-            <div className="text-[10px] text-[#5D5753]">
-              Dr. H. Keller, Directeur Contrôle Qualité Chimie Analytique
-            </div>
           </div>
         </div>
       </div>
