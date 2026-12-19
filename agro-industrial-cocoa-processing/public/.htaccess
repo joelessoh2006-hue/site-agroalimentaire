@@ -1,0 +1,40 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Bloquer l'accès direct aux fichiers de configuration, SQL et logs
+  RewriteRule ^api/config(\.example)?\.php$ - [F,L]
+  RewriteRule ^api/schema\.sql$ - [F,L]
+
+  # Router toutes les requêtes /api/* vers le routeur PHP
+  RewriteRule ^api/(.*)$ api/index.php?route=$1 [QSA,L]
+
+  # Ne pas réécrire les fichiers et dossiers statiques existants (assets, docs, images, robots.txt, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback SPA React : toutes les autres URLs renvoient index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Sécurité : bloquer la lecture des fichiers sensibles
+<FilesMatch "\.(sql|log|ini|env|bak)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# En-têtes de sécurité HTTP
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

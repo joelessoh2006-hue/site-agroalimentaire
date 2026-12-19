@@ -1,9 +1,9 @@
-# LEB-TIC SARL
+# LEB-TIC
 
 > Entreprise ivoirienne bi-pôle opérant dans le négoce et la distribution de produits dérivés du cacao ainsi que dans les technologies de l'information et de la communication (TIC).
 
 ## Identité & Positionnement
-- Raison sociale : LEB-TIC SARL
+- Raison sociale : LEB-TIC
 - Pays d'origine : Côte d'Ivoire
 - Portée : Marchés locaux, Afrique de l'Ouest et marchés internationaux
 
@@ -23,8 +23,8 @@
 - Support & évolution des solutions déployées
 
 ## Plan du site (7 sections principales)
-- `/` : Accueil bi-pôle (présentation LEB-TIC SARL et orientation vers Agro-industrie ou Technologies)
-- `/a-propos` : À propos de LEB-TIC SARL, trajectoire industrielle et gouvernance
+- `/` : Accueil bi-pôle (présentation LEB-TIC et orientation vers Agro-industrie ou Technologies)
+- `/a-propos` : À propos de LEB-TIC, trajectoire industrielle et gouvernance
 - `/agro-industrie` : Catalogue des 9 dérivés du cacao, filtres combinatoires, vue comparateur et demande d'échantillons/cotation
 - `/technologies` : Offre complète de conseil, ingénierie, infrastructures et cybersécurité
 - `/partenariats` : Écosystème de fournisseurs, partenaires industriels, distributeurs et intégrateurs TIC

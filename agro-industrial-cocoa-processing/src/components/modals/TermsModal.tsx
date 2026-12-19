@@ -22,7 +22,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center gap-3">
             <FileText className="w-5 h-5 text-[#7A561C]" />
             <h2 id="terms-modal-title" className="font-title text-lg font-bold text-[#221510]">
-              Conditions Générales B2B & Cadre Contractuel — LEB-TIC SARL
+              Conditions Générales B2B & Cadre Contractuel — LEB-TIC
             </h2>
           </div>
           <button
@@ -43,10 +43,10 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
               1. Champ d'application et Identification
             </h3>
             <p>
-              Les présentes Conditions Générales encadrent les relations commerciales et techniques conclues par <strong>LEB-TIC SARL</strong> (société de droit ivoirien) dans ses deux pôles d'activité : (1) le négoce, l'approvisionnement, la commercialisation et la distribution de produits dérivés du cacao (beurre, masse et poudre de cacao), et (2) les prestations de conseil, ingénierie informatique, infrastructures technologiques et cybersécurité.
+              Les présentes Conditions Générales encadrent les relations commerciales et techniques conclues par <strong>LEB-TIC</strong> (société de droit ivoirien) dans ses deux pôles d'activité : (1) le négoce, l'approvisionnement, la commercialisation et la distribution de produits dérivés du cacao (beurre, masse et poudre de cacao), et (2) les prestations de conseil, ingénierie informatique, infrastructures technologiques et cybersécurité.
             </p>
             <p className="text-[11px] font-mono text-[#5c4033] bg-[#f9f6f0] p-2.5 rounded-[4px] border border-[#e5ded6]">
-              Raison sociale : LEB-TIC SARL — République de Côte d'Ivoire. (Coordonnées d'immatriculation RCCM, NIF et siège social complet à renseigner par LEB-TIC SARL avant mise en production).
+              Raison sociale : LEB-TIC — République de Côte d'Ivoire. (Coordonnées d'immatriculation RCCM, NIF et siège social complet à renseigner par LEB-TIC avant mise en production).
             </p>
           </section>
 
@@ -56,7 +56,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
               2. Négoce Agro-industriel, Incoterms 2020 & Réseau Partenaire
             </h3>
             <p>
-              Dans le cadre de son pôle Agro-industrie, LEB-TIC SARL s'appuie sur un réseau de fournisseurs et de partenaires industriels qualifiés. Les expéditions internationales sont régies par les Incoterms 2020 convenus au contrat (notamment FOB / CIF selon destination).
+              Dans le cadre de son pôle Agro-industrie, LEB-TIC s'appuie sur un réseau de fournisseurs et de partenaires industriels qualifiés. Les expéditions internationales sont régies par les Incoterms 2020 convenus au contrat (notamment FOB / CIF selon destination).
             </p>
             <p>
               Les spécifications physico-chimiques, les conditionnements et les tolérances de livraison sont arrêtés contradictoirement sur la cotation finale et confirmés par les documents qualité transmis par le fournisseur partenaire avant expédition.
@@ -78,7 +78,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
               4. Vérification des Offres & Règlement
             </h3>
             <p>
-              Toute commande ou demande de cotation déposée sur ce portail fait l'objet d'une confirmation écrite directe par un représentant habilité de LEB-TIC SARL. Aucune transaction commerciale n'est conclue automatiquement en ligne sur ce site.
+              Toute commande ou demande de cotation déposée sur ce portail fait l'objet d'une confirmation écrite directe par un représentant habilité de LEB-TIC. Aucune transaction commerciale n'est conclue automatiquement en ligne sur ce site.
             </p>
           </section>
         </div>

@@ -40,14 +40,14 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#E4DDD3]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-        {/* Zone 1: Identité LEB-TIC SARL */}
+        {/* Zone 1: Identité LEB-TIC */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
           className="text-left group cursor-pointer focus:outline-none min-h-[44px] flex flex-col justify-center shrink-0"
         >
           <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#221510] group-hover:text-[#4A2C21] transition-colors whitespace-nowrap">
-            LEB-TIC SARL
+            LEB-TIC
           </span>
           <span className="hidden sm:block text-[10px] font-mono text-[#7A561C] font-semibold tracking-widest uppercase">
             Agro-industrie & Technologies · Côte d'Ivoire

@@ -65,49 +65,49 @@ function parseLocation(): { view: string; productId?: string } {
 function getPageMeta(view: string, productId?: string): { title: string; description: string } {
   if (view === 'not-found') {
     return {
-      title: 'Page introuvable (404) | LEB-TIC SARL',
+      title: 'Page introuvable (404) | LEB-TIC',
       description:
-        "La page demandée est introuvable. Accédez au pôle Agro-industrie ou au pôle Technologies de LEB-TIC SARL.",
+        "La page demandée est introuvable. Accédez au pôle Agro-industrie ou au pôle Technologies de LEB-TIC.",
     };
   }
   if (view === 'a-propos') {
     return {
-      title: 'À propos de LEB-TIC SARL | Agro-industrie Cacao & Technologies',
+      title: 'À propos de LEB-TIC | Agro-industrie Cacao & Technologies',
       description:
-        "Découvrez LEB-TIC SARL, entreprise ivoirienne opérant dans le négoce de dérivés du cacao (beurre, masse, poudre) et les solutions technologiques B2B.",
+        "Découvrez LEB-TIC, entreprise ivoirienne opérant dans le négoce de dérivés du cacao (beurre, masse, poudre) et les solutions technologiques B2B.",
     };
   }
   if (view === 'agro-industrie' || view === 'catalogue') {
     return {
-      title: 'Agro-industrie : Catalogue des Dérivés du Cacao (9 Références) | LEB-TIC SARL',
+      title: 'Agro-industrie : Catalogue des Dérivés du Cacao (9 Références) | LEB-TIC',
       description:
         'Négoce, approvisionnement et distribution de beurre de cacao, masse de cacao et poudre de cacao via notre réseau de partenaires industriels.',
     };
   }
   if (view === 'technologies') {
     return {
-      title: 'Technologies : Conseil, Ingénierie IT, Infrastructures & Cybersécurité | LEB-TIC SARL',
+      title: 'Technologies : Conseil, Ingénierie IT, Infrastructures & Cybersécurité | LEB-TIC',
       description:
         "Accompagnement des organisations dans leurs projets informatiques et numériques : conseil, ingénierie logicielle, infrastructures et cybersécurité.",
     };
   }
   if (view === 'partenariats') {
     return {
-      title: 'Partenariats Industriels & Technologiques | LEB-TIC SARL',
+      title: 'Partenariats Industriels & Technologiques | LEB-TIC',
       description:
-        'Réseau de fournisseurs, partenaires industriels cacao, acheteurs internationaux et intégrateurs technologiques avec LEB-TIC SARL.',
+        'Réseau de fournisseurs, partenaires industriels cacao, acheteurs internationaux et intégrateurs technologiques avec LEB-TIC.',
     };
   }
   if (view === 'actualites') {
     return {
-      title: 'Actualités & Repères Sectoriels Cacao & TIC | LEB-TIC SARL',
+      title: 'Actualités & Repères Sectoriels Cacao & TIC | LEB-TIC',
       description:
         'Notes de veille et actualités sur le négoce des dérivés du cacao, la conformité EUDR et les enjeux de cybersécurité et infrastructures IT.',
     };
   }
   if (view === 'savoir-faire') {
     return {
-      title: 'Chaîne de Valeur & Standards Partenaires Cacao | LEB-TIC SARL',
+      title: 'Chaîne de Valeur & Standards Partenaires Cacao | LEB-TIC',
       description:
         "Étapes industrielles de transformation suivies auprès de nos partenaires et exigences de traçabilité des lots de dérivés du cacao.",
     };
@@ -116,29 +116,29 @@ function getPageMeta(view: string, productId?: string): { title: string; descrip
     const product = COCOA_PRODUCTS.find((p) => p.id === productId || p.slug === productId);
     if (product) {
       return {
-        title: `${product.name} | Spécifications B2B & TDS — LEB-TIC SARL`,
-        description: `Spécifications techniques pour ${product.name} (négoce et distribution LEB-TIC SARL) : matière grasse, FFA/pH, conditionnements et fiche technique TDS.`,
+        title: `${product.name} | Spécifications B2B & TDS — LEB-TIC`,
+        description: `Spécifications techniques pour ${product.name} (négoce et distribution LEB-TIC) : matière grasse, FFA/pH, conditionnements et fiche technique TDS.`,
       };
     }
   }
   if (view === 'qualite') {
     return {
-      title: 'Exigences Qualité & Normes Partenaires Cacao | LEB-TIC SARL',
+      title: 'Exigences Qualité & Normes Partenaires Cacao | LEB-TIC',
       description:
         'Cadre qualité, normes analytiques et certifications exigées auprès de notre réseau de fournisseurs et partenaires industriels.',
     };
   }
   if (view === 'contact') {
     return {
-      title: 'Contact, Cotation B2B (RFQ) & Projets TIC | LEB-TIC SARL',
+      title: 'Contact, Cotation B2B (RFQ) & Projets TIC | LEB-TIC',
       description:
-        'Demandez une cotation pour vos approvisionnements en dérivés de cacao, soumettez un projet informatique ou proposez un partenariat à LEB-TIC SARL.',
+        'Demandez une cotation pour vos approvisionnements en dérivés de cacao, soumettez un projet informatique ou proposez un partenariat à LEB-TIC.',
     };
   }
   return {
-    title: 'LEB-TIC SARL | Négoce de Dérivés du Cacao & Solutions Technologiques',
+    title: 'LEB-TIC | Négoce de Dérivés du Cacao & Solutions Technologiques',
     description:
-      "LEB-TIC SARL : négoce, approvisionnement et distribution de dérivés du cacao (beurre, masse, poudre) et conseil, ingénierie informatique, infrastructures et cybersécurité en Côte d'Ivoire.",
+      "LEB-TIC : négoce, approvisionnement et distribution de dérivés du cacao (beurre, masse, poudre) et conseil, ingénierie informatique, infrastructures et cybersécurité en Côte d'Ivoire.",
   };
 }
 
@@ -301,7 +301,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#fdf9f3] text-[#1c1c18] flex flex-col font-body pb-16 md:pb-0">
-      {/* 1. En-tête à 7 entrées LEB-TIC SARL */}
+      {/* 1. En-tête à 7 entrées LEB-TIC */}
       <Header
         currentView={currentView}
         onNavigate={navigateTo}
@@ -380,7 +380,7 @@ export default function App() {
         {currentView === 'not-found' && <NotFoundView onNavigate={navigateTo} />}
       </main>
 
-      {/* 3. Pied de page LEB-TIC SARL */}
+      {/* 3. Pied de page LEB-TIC */}
       <Footer
         onNavigate={navigateTo}
         onOpenTerms={() => setTermsModalOpen(true)}

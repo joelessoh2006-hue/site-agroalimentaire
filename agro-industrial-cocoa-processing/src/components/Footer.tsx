@@ -15,10 +15,10 @@ export const Footer: React.FC<FooterProps> = ({
     <footer className="bg-[#221510] text-[#F8F4EE] border-t border-[#4A2C21] mt-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-14 border-b border-[#4A2C21]/60">
-          {/* Col 1: Identité LEB-TIC SARL */}
+          {/* Col 1: Identité LEB-TIC */}
           <div className="md:col-span-1 space-y-4">
             <span className="font-display text-lg font-bold tracking-tight text-[#FFFFFF] block">
-              LEB-TIC SARL
+              LEB-TIC
             </span>
             <p className="font-body text-xs text-[#E4DDD3]/85 leading-relaxed">
               Entreprise ivoirienne bi-pôle opérant dans le négoce, l'approvisionnement et la distribution de produits dérivés du cacao (avec une orientation vers la transformation industrielle à moyen terme) ainsi que dans les technologies de l'information et de la communication.
@@ -150,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('a-propos')}
                   className="min-h-[44px] inline-flex items-center hover:text-[#FFFFFF] transition-colors cursor-pointer text-left"
                 >
-                  À propos de LEB-TIC SARL
+                  À propos de LEB-TIC
                 </button>
               </li>
               <li>
@@ -184,14 +184,14 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <p className="text-[11px] font-body text-[#E4DDD3]/75 leading-relaxed pt-1 border-t border-[#4A2C21]/60">
-              Vérification commerciale : toute offre officielle LEB-TIC SARL est confirmée exclusivement via nos canaux directs enregistrés.
+              Vérification commerciale : toute offre officielle LEB-TIC est confirmée exclusivement via nos canaux directs enregistrés.
             </p>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#E4DDD3]/85 gap-4">
-          <p>© 2026 LEB-TIC SARL (Côte d'Ivoire). Tous droits réservés.</p>
+          <p>© 2026 LEB-TIC (Côte d'Ivoire). Tous droits réservés.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-5">
             <button
               type="button"

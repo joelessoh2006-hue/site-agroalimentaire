@@ -22,7 +22,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
           <div className="flex items-center gap-3">
             <Shield className="w-5 h-5 text-[#7A561C]" />
             <h2 id="privacy-modal-title" className="font-title text-lg font-bold text-[#221510]">
-              Politique de Confidentialité & Protection des Données — LEB-TIC SARL
+              Politique de Confidentialité & Protection des Données — LEB-TIC
             </h2>
           </div>
           <button
@@ -43,7 +43,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               1. Responsable de Traitement et Finalités B2B
             </h3>
             <p>
-              <strong>LEB-TIC SARL</strong> s'engage à protéger les informations professionnelles collectées dans le cadre de ses échanges commerciaux et techniques inter-entreprises.
+              <strong>LEB-TIC</strong> s'engage à protéger les informations professionnelles collectées dans le cadre de ses échanges commerciaux et techniques inter-entreprises.
             </p>
             <p>
               Les données recueillies via nos formulaires (demande de cotation cacao, demande d'échantillons, projet informatique/cybersécurité, partenariat et téléchargement de fiches techniques) servent exclusivement à l'instruction de votre demande.
@@ -69,7 +69,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               3. Sécurité et Non-Cession
             </h3>
             <p>
-              Aucune donnée collectée n'est vendue, louée ou cédée à des tiers à des fins publicitaires. L'accès aux dossiers enregistrés est strictement limité aux responsables habilités de LEB-TIC SARL.
+              Aucune donnée collectée n'est vendue, louée ou cédée à des tiers à des fins publicitaires. L'accès aux dossiers enregistrés est strictement limité aux responsables habilités de LEB-TIC.
             </p>
           </section>
 
@@ -79,10 +79,10 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               4. Exercice de vos Droits
             </h3>
             <p>
-              Vous disposez d'un droit d'accès, de rectification et de suppression de vos informations professionnelles en formulant votre demande via le portail de contact officiel de LEB-TIC SARL.
+              Vous disposez d'un droit d'accès, de rectification et de suppression de vos informations professionnelles en formulant votre demande via le portail de contact officiel de LEB-TIC.
             </p>
             <p className="font-mono text-xs bg-[#f9f6f0] p-2.5 rounded-[4px] border border-[#e5ded6] text-[#221510]">
-              Responsable : LEB-TIC SARL — République de Côte d'Ivoire (Courriel officiel DPO & adresse postale à compléter lors de la mise en production).
+              Responsable : LEB-TIC — République de Côte d'Ivoire (Courriel officiel DPO & adresse postale à compléter lors de la mise en production).
             </p>
           </section>
         </div>

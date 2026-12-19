@@ -19,7 +19,7 @@ export const PartnershipsView: React.FC<PartnershipsViewProps> = ({ onNavigate }
           Partenariats Stratégiques & Réseau Industriel
         </h1>
         <p className="font-body text-sm sm:text-base text-[#4f4541] max-w-3xl leading-relaxed">
-          À travers ses deux pôles d'activité, <strong>LEB-TIC SARL</strong> développe des partenariats durables avec des fournisseurs industriels, acheteurs B2B, distributeurs et partenaires technologiques pour créer de la valeur sur les marchés locaux et internationaux.
+          À travers ses deux pôles d'activité, <strong>LEB-TIC</strong> développe des partenariats durables avec des fournisseurs industriels, acheteurs B2B, distributeurs et partenaires technologiques pour créer de la valeur sur les marchés locaux et internationaux.
         </p>
       </div>
 
@@ -108,7 +108,7 @@ export const PartnershipsView: React.FC<PartnershipsViewProps> = ({ onNavigate }
             Vous souhaitez devenir partenaire fournisseur, acheteur ou technologique ?
           </h2>
           <p className="font-body text-xs sm:text-sm text-[#4f4541] leading-relaxed">
-            Présentez votre structure et votre proposition de collaboration via notre portail de contact dédié. Chaque dossier est examiné par l'équipe dirigeante de LEB-TIC SARL.
+            Présentez votre structure et votre proposition de collaboration via notre portail de contact dédié. Chaque dossier est examiné par l'équipe dirigeante de LEB-TIC.
           </p>
         </div>
 

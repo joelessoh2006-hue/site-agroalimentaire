@@ -99,10 +99,10 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
 
   return (
     <section className="space-y-8">
-      {/* En-tête Pôle Agro-industrie LEB-TIC SARL */}
+      {/* En-tête Pôle Agro-industrie LEB-TIC */}
       <div className="border-b border-[#E4DDD3] pb-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#7A561C] uppercase tracking-wider font-bold">
-          <span>PÔLE AGRO-INDUSTRIE · LEB-TIC SARL</span>
+          <span>PÔLE AGRO-INDUSTRIE · LEB-TIC</span>
           <span>·</span>
           <span>NÉGOCE, APPROVISIONNEMENT & DISTRIBUTION DE DÉRIVÉS DU CACAO</span>
         </div>

@@ -135,7 +135,7 @@ export async function processRfqSubmission(
     body: {
       success: true,
       reference,
-      message: 'Votre demande de cotation et d’échantillons a été enregistrée avec succès par notre usine.',
+      message: 'Votre demande a été enregistrée avec succès par LEB-TIC.',
     },
   };
 }

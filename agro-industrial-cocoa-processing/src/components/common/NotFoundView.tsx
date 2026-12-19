@@ -16,7 +16,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ onNavigate }) => {
       </h1>
 
       <p className="text-base md:text-lg text-[#57534E] mb-8 leading-relaxed max-w-xl mx-auto">
-        La ressource demandée n'existe pas ou son adresse a été modifiée. Accédez directement au pôle Agro-industrie (dérivés du cacao) ou au pôle Technologies de LEB-TIC SARL.
+        La ressource demandée n'existe pas ou son adresse a été modifiée. Accédez directement au pôle Agro-industrie (dérivés du cacao) ou au pôle Technologies de LEB-TIC.
       </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -41,7 +41,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ onNavigate }) => {
           onClick={() => onNavigate('home')}
           className="w-full sm:w-auto min-h-[44px] px-6 py-3.5 bg-white border border-[#d8cfc4] hover:bg-[#f2ece1] text-[#221510] font-medium text-sm rounded-[6px] transition-colors text-center cursor-pointer"
         >
-          Accueil LEB-TIC SARL
+          Accueil LEB-TIC
         </button>
       </div>
     </section>

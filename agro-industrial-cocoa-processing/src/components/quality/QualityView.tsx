@@ -17,7 +17,7 @@ export const QualityView: React.FC<QualityViewProps> = ({
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#7A561C] uppercase tracking-wider font-bold">
           <span>EXIGENCES QUALITÉ · RÉFÉRENTIELS PARTENAIRES</span>
           <span>·</span>
-          <span>LEB-TIC SARL</span>
+          <span>LEB-TIC</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -26,7 +26,7 @@ export const QualityView: React.FC<QualityViewProps> = ({
               Standards Qualité & Contrôles Partenaires Cacao
             </h1>
             <p className="font-body text-sm text-[#4f4541] max-w-2xl mt-1 leading-relaxed">
-              Dans son activité de négoce et de distribution, LEB-TIC SARL sélectionne des partenaires industriels répondant aux référentiels internationaux de sécurité sanitaire (Codex Alimentarius, réglementation UE, analyses métaux lourds et microbiologie).
+              Dans son activité de négoce et de distribution, LEB-TIC sélectionne des partenaires industriels répondant aux référentiels internationaux de sécurité sanitaire (Codex Alimentarius, réglementation UE, analyses métaux lourds et microbiologie).
             </p>
           </div>
 
@@ -174,7 +174,7 @@ export const QualityView: React.FC<QualityViewProps> = ({
               Vérification Avant Mise à Disposition des Lots
             </h3>
             <p className="font-body text-xs sm:text-sm text-[#E4DDD3]/85 max-w-2xl leading-relaxed">
-              LEB-TIC SARL coordonne la vérification des fiches techniques (TDS), des certificats d'analyse (CoA) et des justificatifs de conformité fournis par nos partenaires industriels avant expédition.
+              LEB-TIC coordonne la vérification des fiches techniques (TDS), des certificats d'analyse (CoA) et des justificatifs de conformité fournis par nos partenaires industriels avant expédition.
             </p>
           </div>
 

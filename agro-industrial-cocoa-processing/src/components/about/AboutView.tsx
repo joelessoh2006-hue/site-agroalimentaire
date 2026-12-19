@@ -16,10 +16,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
           <span>CÔTE D'IVOIRE & MARCHÉS INTERNATIONAUX</span>
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#221510]">
-          À propos de LEB-TIC SARL
+          À propos de LEB-TIC
         </h1>
         <p className="font-body text-sm sm:text-base text-[#4f4541] max-w-3xl leading-relaxed">
-          <strong>LEB-TIC SARL</strong> est une entreprise ivoirienne dont l'activité s'articule autour de deux secteurs stratégiques complémentaires : le négoce et la commercialisation de produits dérivés du cacao, ainsi que les technologies de l'information et de la communication.
+          <strong>LEB-TIC</strong> est une entreprise ivoirienne dont l'activité s'articule autour de deux secteurs stratégiques complémentaires : le négoce et la commercialisation de produits dérivés du cacao, ainsi que les technologies de l'information et de la communication.
         </p>
       </div>
 
@@ -193,7 +193,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('contact')}
             className="min-h-[44px] px-5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-[#221510] bg-[#C29958] hover:bg-[#b08745] border border-[#b08745] rounded-[6px] transition-colors cursor-pointer"
           >
-            Prendre contact avec LEB-TIC SARL
+            Prendre contact avec LEB-TIC
           </button>
         </div>
       </section>

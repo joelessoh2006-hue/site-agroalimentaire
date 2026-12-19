@@ -81,7 +81,7 @@ export const TechnologiesView: React.FC<TechnologiesViewProps> = ({ onNavigate }
       {/* 1. Bandeau Hero du Pôle Technologies (Charte Ardoise / Bleu Acier sans néon) */}
       <section className="bg-[#0F172A] text-[#F8FAFC] rounded-[8px] border border-[#1E3A5F] p-6 sm:p-10 lg:p-14 space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#1E3A5F]/60 border border-[#334155] rounded-[4px] text-xs font-mono text-[#E2E8F0] uppercase tracking-wider">
-          <span>PÔLE TECHNOLOGIES · LEB-TIC SARL</span>
+          <span>PÔLE TECHNOLOGIES · LEB-TIC</span>
         </div>
 
         <div className="max-w-3xl space-y-4">
@@ -89,7 +89,7 @@ export const TechnologiesView: React.FC<TechnologiesViewProps> = ({ onNavigate }
             Conseil, ingénierie informatique, infrastructures et cybersécurité
           </h1>
           <p className="font-body text-base sm:text-lg text-[#CBD5E1] leading-relaxed">
-            LEB-TIC SARL accompagne les entreprises et institutions dans la conception, la sécurisation et l'exploitation de leurs systèmes numériques et infrastructures technologiques.
+            LEB-TIC accompagne les entreprises et institutions dans la conception, la sécurisation et l'exploitation de leurs systèmes numériques et infrastructures technologiques.
           </p>
         </div>
 

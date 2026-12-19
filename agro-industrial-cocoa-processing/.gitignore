@@ -49,3 +49,7 @@ Thumbs.db
 *.sln
 *.sw?
 
+
+# Plesk production config & deploy archive
+public/api/config.php
+lebtic-httpdocs-deploy.zip

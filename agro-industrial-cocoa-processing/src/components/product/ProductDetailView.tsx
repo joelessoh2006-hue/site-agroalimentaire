@@ -83,20 +83,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
 
           {/* Secondary macro texture */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="aspect-16/10 rounded-[6px] overflow-hidden bg-[#F1EDE7] border border-[#E4DDD3]">
-              <ProductImage
-                src={product.macro_image_url}
-                alt={`${product.name} macro texture`}
-                productName={`${product.name} Macro`}
-                category={product.category}
-              />
-            </div>
-            <div className="p-3 bg-[#FAF7F2] rounded-[6px] border border-[#E4DDD3] flex flex-col justify-center text-[11px] font-mono text-[#5D5753] space-y-1">
-              <span className="text-[#221510] font-bold">Réf. Lot Usine :</span>
-              <span>LOT-QC-2026-FSSC</span>
-              <span className="text-[#2E5A36] font-semibold text-[10px]">Libéré après contrôle ICP-MS</span>
-            </div>
+          <div className="aspect-16/10 rounded-[6px] overflow-hidden bg-[#F1EDE7] border border-[#E4DDD3]">
+            <ProductImage
+              src={product.macro_image_url}
+              alt={`${product.name} macro texture`}
+              productName={`${product.name} Macro`}
+              category={product.category}
+            />
           </div>
         </div>
 

@@ -74,7 +74,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ onNavigate }) => {
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#7A561C] uppercase tracking-wider font-bold">
           <span>ACTUALITÉS & REPÈRES SECTORIELS</span>
           <span>·</span>
-          <span>LEB-TIC SARL</span>
+          <span>LEB-TIC</span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -185,7 +185,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ onNavigate }) => {
       <section className="bg-[#FAF7F2] border border-[#E4DDD3] rounded-[8px] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <span className="font-mono text-xs font-bold text-[#7A561C] uppercase">
-            PUBLICATIONS OFFICIELLES LEB-TIC SARL
+            PUBLICATIONS OFFICIELLES LEB-TIC
           </span>
           <p className="font-body text-xs sm:text-sm text-[#4f4541]">
             Les annonces institutionnelles, nouveaux partenariats industriels et étapes de notre feuille de route vers la transformation du cacao seront publiés ici au fil de leur déploiement.

@@ -15,9 +15,9 @@ if (!fs.existsSync(EMAILS_ARCHIVE_DIR)) {
 }
 
 // Configuration des expéditeurs et destinataires
-const SENDER_EMAIL = process.env.SENDER_EMAIL || 'contact@leb-tic.ci';
-const SENDER_NAME = process.env.SENDER_NAME || 'LEB-TIC SARL — Portail B2B';
-const COMMERCIAL_EMAIL_TO = process.env.COMMERCIAL_EMAIL_TO || 'commercial@leb-tic.ci';
+const SENDER_EMAIL = process.env.SENDER_EMAIL || 'commercial@lebtic.ci';
+const SENDER_NAME = process.env.SENDER_NAME || 'LEB-TIC — Portail B2B';
+const COMMERCIAL_EMAIL_TO = process.env.COMMERCIAL_EMAIL_TO || 'commercial@lebtic.ci';
 const SITE_URL = process.env.SITE_URL || 'http://localhost:3000';
 
 // Initialisation du client Resend si la clé est fournie
@@ -110,7 +110,7 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
 <body>
   <div class="container">
     <div class="header">
-      <h1>LEB-TIC SARL</h1>
+      <h1>LEB-TIC</h1>
       <p>Agro-industrie Cacao & Technologies (TIC) · Côte d'Ivoire</p>
     </div>
 
@@ -128,7 +128,7 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
       </p>
 
       <p style="font-size: 14px; line-height: 1.6; color: #4f4541;">
-        Votre dossier a été transmis à l'équipe référente de <strong>LEB-TIC SARL</strong> pour la zone <strong>${safeCountry}</strong>. Vous pouvez suivre l'avancement de votre demande à tout moment sur notre page Contact à l'aide de la référence <strong>${safeLeadId}</strong>.
+        Votre dossier a été transmis à l'équipe référente de <strong>LEB-TIC</strong> pour la zone <strong>${safeCountry}</strong>. Vous pouvez suivre l'avancement de votre demande à tout moment sur notre page Contact à l'aide de la référence <strong>${safeLeadId}</strong>.
       </p>
 
       <table class="lead-table">
@@ -165,7 +165,7 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
       </div>
 
       <div class="quality-box">
-        <strong>LEB-TIC SARL — Engagement Qualité & Sécurité :</strong><br>
+        <strong>LEB-TIC — Engagement Qualité & Sécurité :</strong><br>
         ${
           isTech
             ? 'Conseil, ingénierie informatique, infrastructures technologiques et cybersécurité adaptés aux enjeux opérationnels des entreprises.'
@@ -175,8 +175,8 @@ export function generateCustomerEmailHtml(lead: B2BLeadRecord): string {
     </div>
 
     <div class="footer">
-      LEB-TIC SARL · République de Côte d'Ivoire · Agro-industrie & Technologies<br>
-      © ${new Date().getFullYear()} LEB-TIC SARL. Tous droits réservés.
+      LEB-TIC · République de Côte d'Ivoire · Agro-industrie & Technologies<br>
+      © ${new Date().getFullYear()} LEB-TIC. Tous droits réservés.
     </div>
   </div>
 </body>
@@ -252,7 +252,7 @@ export function generateInternalAlertEmailHtml(lead: B2BLeadRecord): string {
 
     <div class="content">
       <div class="meta-box">
-        <strong>ACTION REQUISE (LEB-TIC SARL) :</strong> Qualifier le dossier et répondre au contact ci-dessous.
+        <strong>ACTION REQUISE (LEB-TIC) :</strong> Qualifier le dossier et répondre au contact ci-dessous.
       </div>
 
       <table class="table">
@@ -384,13 +384,13 @@ export async function sendRfqEmails(lead: B2BLeadRecord): Promise<{
   const customerHtml = generateCustomerEmailHtml(lead);
   const customerResult = await dispatchEmail({
     to: lead.email,
-    subject: `Accusé de réception de votre demande — Réf. ${lead.id} | LEB-TIC SARL`,
+    subject: `Accusé de réception de votre demande — Réf. ${lead.id} | LEB-TIC`,
     html: customerHtml,
     leadId: lead.id,
     type: 'CUSTOMER',
   });
 
-  // E-mail B : Alerte interne équipe LEB-TIC SARL
+  // E-mail B : Alerte interne équipe LEB-TIC
   const internalHtml = generateInternalAlertEmailHtml(lead);
   const internalResult = await dispatchEmail({
     to: COMMERCIAL_EMAIL_TO,

@@ -206,7 +206,7 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
 
         <div className="space-y-2">
           <span className="font-mono text-xs text-[#7A561C] uppercase tracking-widest font-bold">
-            DOSSIER ENREGISTRÉ AVEC SUCCÈS · LEB-TIC SARL
+            DOSSIER ENREGISTRÉ AVEC SUCCÈS · LEB-TIC
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#221510]">
             Votre Demande est Enregistrée
@@ -271,7 +271,7 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
       {/* 1. Header */}
       <div className="border-b border-[#E4DDD3] pb-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#7A561C] uppercase tracking-wider font-bold">
-          <span>PORTAIL CONTACT, COTATION CACAO & PROJETS TIC · LEB-TIC SARL</span>
+          <span>PORTAIL CONTACT, COTATION CACAO & PROJETS TIC · LEB-TIC</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -703,14 +703,14 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
               >
                 <Send className="w-4 h-4" />
                 <span>
-                  {isSubmitting ? 'Transmission en cours...' : 'Envoyer la Demande à LEB-TIC SARL'}
+                  {isSubmitting ? 'Transmission en cours...' : 'Envoyer la Demande à LEB-TIC'}
                 </span>
               </button>
             </div>
           </form>
         </div>
 
-        {/* Colonne latérale (4 cols) : Suivi de dossier + Identité LEB-TIC SARL + Anti-usurpation */}
+        {/* Colonne latérale (4 cols) : Suivi de dossier + Identité LEB-TIC + Anti-usurpation */}
         <div className="lg:col-span-4 space-y-6">
           {/* Suivi de Dossier sans mot de passe */}
           <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 space-y-4">
@@ -757,7 +757,7 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
             )}
           </div>
 
-          {/* Fiche Entreprise LEB-TIC SARL */}
+          {/* Fiche Entreprise LEB-TIC */}
           <div className="bg-[#FFFFFF] border border-[#E4DDD3] rounded-[8px] p-6 space-y-3">
             <div className="flex items-center justify-between border-b border-[#E4DDD3] pb-2 text-xs font-mono">
               <span className="text-[#7A561C] font-bold">SIÈGE SOCIAL</span>
@@ -766,7 +766,7 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
               </span>
             </div>
             <h3 className="font-display text-base font-bold text-[#221510]">
-              LEB-TIC SARL
+              LEB-TIC
             </h3>
             <p className="font-body text-xs text-[#4f4541] leading-relaxed">
               Entreprise ivoirienne opérant sur les marchés locaux, africains et internationaux (Pôle Agro-industrie Cacao & Pôle Technologies TIC).
@@ -786,7 +786,7 @@ export const ContactRfqView: React.FC<ContactRfqViewProps> = ({
               </span>
             </div>
             <p className="font-body text-xs text-[#E4DDD3]/90 leading-relaxed">
-              Dans le négoce de matières premières et l'ingénierie IT, méfiez-vous des intermédiaires non mandatés. Toute cotation, facture proforma ou engagement contractuel de <strong>LEB-TIC SARL</strong> est confirmé exclusivement par nos canaux officiels vérifiés.
+              Dans le négoce de matières premières et l'ingénierie IT, méfiez-vous des intermédiaires non mandatés. Toute cotation, facture proforma ou engagement contractuel de <strong>LEB-TIC</strong> est confirmé exclusivement par nos canaux officiels vérifiés.
             </p>
           </div>
         </div>

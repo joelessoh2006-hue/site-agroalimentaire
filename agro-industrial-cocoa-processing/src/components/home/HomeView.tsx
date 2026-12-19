@@ -25,7 +25,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-20">
-      {/* 1. Hero Bi-Pôle LEB-TIC SARL */}
+      {/* 1. Hero Bi-Pôle LEB-TIC */}
       <section className="relative overflow-hidden text-[#F8F4EE] rounded-[8px] border border-[#4A2C21] p-6 sm:p-10 lg:p-14 bg-[#140C08]">
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <img
@@ -41,7 +41,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="relative z-10 max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#221510]/90 backdrop-blur-sm border border-[#4A2C21] rounded-[4px] text-xs font-mono text-[#C29958] uppercase tracking-wider">
-            <span>LEB-TIC SARL · Entreprise Ivoirienne · Agro-industrie & Technologies</span>
+            <span>LEB-TIC · Entreprise Ivoirienne · Agro-industrie & Technologies</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF] leading-[1.12]">
@@ -49,7 +49,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </h1>
 
           <p className="font-body text-base sm:text-lg text-[#E4DDD3]/95 leading-relaxed max-w-3xl">
-            LEB-TIC SARL approvisionne les marchés locaux et internationaux en beurre, masse et poudre de cacao via son réseau de partenaires industriels, tout en accompagnant les organisations dans leurs projets informatiques, infrastructures et cybersécurité.
+            LEB-TIC approvisionne les marchés locaux et internationaux en beurre, masse et poudre de cacao via son réseau de partenaires industriels, tout en accompagnant les organisations dans leurs projets informatiques, infrastructures et cybersécurité.
           </p>
 
           <div className="pt-2 space-y-4">
@@ -138,7 +138,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="border-b border-[#E4DDD3] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="font-mono text-xs text-[#7A561C] uppercase tracking-wider font-bold">
-              ACTIVITÉS STRATÉGIQUES · LEB-TIC SARL
+              ACTIVITÉS STRATÉGIQUES · LEB-TIC
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#221510] mt-1">
               Deux Pôles Complémentaires au Service des Marchés
