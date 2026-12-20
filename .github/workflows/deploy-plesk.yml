@@ -1,0 +1,59 @@
+name: Deploy to Plesk (LEB-TIC)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'agro-industrial-cocoa-processing/**'
+      - '.github/workflows/deploy-plesk.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-plesk-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agro-industrial-cocoa-processing
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: agro-industrial-cocoa-processing/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Deploy dist/ to Plesk via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./agro-industrial-cocoa-processing/dist/
+          server-dir: /httpdocs/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/config.php
+            api/config.php
+            cgi-bin/**
