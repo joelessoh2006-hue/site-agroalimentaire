@@ -1,6 +1,6 @@
 import React from 'react';
 import { CocoaDerivative, ProcessingBatch, CocoaProduct } from '../types';
-import { Printer, X, Download } from 'lucide-react';
+import { Printer, X } from 'lucide-react';
 
 interface CoaModalProps {
   isOpen: boolean;
@@ -44,14 +44,9 @@ export const CoaModal: React.FC<CoaModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <a
-              href={`/api/docs/coa/${lotCode}`}
-              download={`COA_${lotCode}_Certificat_Analyse_2026.pdf`}
-              className="px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] hover:bg-[#b08745] rounded-[6px] transition-colors inline-flex items-center gap-1.5 border border-[#b08745]"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Télécharger PDF</span>
-            </a>
+            <span className="hidden sm:inline-block px-2.5 py-1 text-[10px] font-mono text-[#5D5753] bg-[#F8F4EE] border border-[#E4DDD3] rounded-[4px]">
+              PDF officiel sur demande
+            </span>
 
             <button
               onClick={handlePrint}

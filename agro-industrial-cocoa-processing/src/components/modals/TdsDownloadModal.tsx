@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CocoaProduct } from '../../types';
-import { X, Download, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
+import { X, FileText, CheckCircle2, AlertCircle, Send } from 'lucide-react';
 
 interface TdsDownloadModalProps {
   isOpen: boolean;
@@ -18,53 +18,60 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
   const [name, setName] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [downloadStarted, setDownloadStarted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [reference, setReference] = useState<string | null>(null);
 
   if (!isOpen || !product) return null;
 
   const isFreeEmailDomain =
     /@(gmail\.com|yahoo\.[a-z]+|hotmail\.[a-z]+|outlook\.[a-z]+|proton\.[a-z]+)$/i.test(email);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (honeypot) return; // Silent discard for bots
     if (!email || !company) return;
 
-    setIsSubmitted(true);
-    setDownloadStarted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
 
-    // 1. Déclenchement du téléchargement direct du PDF officiel avec les en-têtes Content-Type: application/pdf
-    const downloadUrl = `/api/docs/tds/${product.slug}`;
-    const a = document.createElement('a');
-    a.href = downloadUrl;
-    a.download = `TDS_${product.slug}_AgroIndustrial_2026.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: company,
+          contactName: name || 'Responsable R&D / Achats',
+          contactEmail: email,
+          country: 'Non spécifié (Demande TDS Web)',
+          destinationPort: 'Envoi Fiche Technique (TDS) par e-mail',
+          requestType: 'sample',
+          selectedProductIds: [product.id],
+          projectDescription: `Demande de fiche technique (TDS) : ${product.name} (${product.id})`,
+          honeypot: honeypot || '',
+        }),
+      });
 
-    // 2. Traçabilité et enregistrement du prospect dans l'API industrielle
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        companyName: company,
-        contactName: name || 'Responsable R&D / Achats',
-        contactEmail: email,
-        country: 'Non spécifié (Téléchargement Web)',
-        destinationPort: 'Téléchargement Direct TDS PDF',
-        requestType: 'sample',
-        selectedProductIds: [product.id],
-        projectDescription: `Lead capture via téléchargement de la Fiche Technique PDF : ${product.name} (${product.id})`,
-        honeypot: honeypot || '',
-      }),
-    }).catch((err) => {
-      console.warn('[TDS Download] Notification lead non critique :', err);
-    });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        setSubmitError(data.message || "Impossible d'envoyer votre demande pour le moment.");
+        return;
+      }
+
+      setReference(data.reference || null);
+      setIsSubmitted(true);
+    } catch {
+      setSubmitError("Erreur de connexion. Veuillez réessayer ou écrire à commercial@lebtic.ci.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setIsSubmitted(false);
-    setDownloadStarted(false);
+    setIsSubmitting(false);
+    setSubmitError(null);
+    setReference(null);
     setEmail('');
     setCompany('');
     setName('');
@@ -181,18 +188,26 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
                 )}
               </div>
 
+              {submitError && (
+                <div className="flex items-start gap-2 text-xs text-red-800 bg-red-50 p-3 rounded-[6px] border border-red-200">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors flex items-center justify-center gap-2 cursor-pointer border border-[#b08745]"
+                  disabled={isSubmitting}
+                  className="w-full py-2.5 px-4 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer border border-[#b08745]"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Générer & Télécharger la Fiche TDS</span>
+                  <Send className="w-4 h-4" />
+                  <span>{isSubmitting ? 'Envoi en cours...' : 'Demander la Fiche Technique (TDS)'}</span>
                 </button>
               </div>
 
               <p className="text-[10px] text-[#5D5753] text-center pt-1">
-                En téléchargeant ce document, vous acceptez de recevoir des informations techniques relatives à nos dérivés industriels. Vos données restent strictement confidentielles (RGPD).
+                La fiche technique est transmise sur demande par notre équipe commerciale (commercial@lebtic.ci). Vos données restent confidentielles.
               </p>
             </form>
           ) : (
@@ -202,51 +217,34 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
               </div>
               <div className="space-y-1">
                 <h4 className="font-display text-lg font-bold text-[#221510]">
-                  Fiche Technique Téléchargée avec Succès
+                  Demande enregistrée
                 </h4>
                 <p className="text-xs text-[#5D5753] max-w-sm mx-auto">
-                  Le document officiel pour <strong>{product.name}</strong> a été généré et transféré sur votre appareil. Une copie a également été envoyée à <strong>{email}</strong>.
+                  Votre demande de fiche technique pour <strong>{product.name}</strong> a bien été transmise à notre équipe. Nous vous l'enverrons à <strong>{email}</strong> dans les meilleurs délais.
                 </p>
               </div>
 
               <div className="bg-[#F8F4EE] border border-[#E4DDD3] rounded-[6px] p-3 text-left font-mono text-[11px] text-[#4A2C21] space-y-1">
+                {reference && (
+                  <div className="flex justify-between">
+                    <span className="text-[#5D5753]">Référence :</span>
+                    <span className="font-bold">{reference}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
-                  <span className="text-[#5D5753]">Réf. Document :</span>
-                  <span className="font-bold">TDS-{product.slug.toUpperCase()}-2026</span>
+                  <span className="text-[#5D5753]">Produit :</span>
+                  <span className="font-bold">{product.name}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#5D5753]">Destinataire :</span>
-                  <span>{company} ({name})</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#5D5753]">Statut Qualité :</span>
-                  <span className="text-[#2E5A36] font-bold">CERTIFIÉ CONFORME FSSC 22000</span>
+                  <span>{company}</span>
                 </div>
               </div>
 
-              <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
-                <a
-                  href={`/api/docs/tds/${product.slug}`}
-                  download={`TDS_${product.slug}_AgroIndustrial_2026.pdf`}
-                  className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors inline-flex items-center gap-1.5 border border-[#b08745]"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Re-télécharger le PDF</span>
-                </a>
-
-                <a
-                  href={`/api/docs/tds/${product.slug}?inline=true`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FAF7F2] border border-[#E4DDD3] rounded-[6px] hover:bg-[#E4DDD3] transition-colors inline-flex items-center gap-1.5"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Ouvrir dans le navigateur</span>
-                </a>
-
+              <div className="pt-3 flex items-center justify-center">
                 <button
                   onClick={handleReset}
-                  className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#5D5753] hover:text-[#221510] hover:bg-[#F8F4EE] rounded-[6px] transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FAF7F2] border border-[#E4DDD3] hover:bg-[#E4DDD3] rounded-[6px] transition-colors cursor-pointer"
                 >
                   Fermer
                 </button>
