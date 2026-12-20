@@ -44,13 +44,20 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="text-left group cursor-pointer focus:outline-none min-h-[44px] flex flex-col justify-center shrink-0"
+          className="text-left group cursor-pointer focus:outline-none min-h-[44px] flex items-center gap-2.5 shrink-0"
+          aria-label="LEB-TIC — Retour à l'accueil"
         >
-          <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#221510] group-hover:text-[#4A2C21] transition-colors whitespace-nowrap">
-            LEB-TIC
-          </span>
-          <span className="hidden sm:block text-[10px] font-mono text-[#7A561C] font-semibold tracking-widest uppercase">
-            Agro-industrie & Technologies
+          <img
+            src="/images/logo-lebtic.png"
+            alt="Logo LEB-TIC"
+            width={520}
+            height={296}
+            className="h-9 sm:h-11 w-auto object-contain"
+          />
+          <span className="hidden md:block text-[10px] font-mono text-[#7A561C] font-semibold tracking-widest uppercase border-l border-[#E4DDD3] pl-2.5 leading-tight">
+            Agro-industrie
+            <br />
+            & Technologies
           </span>
         </button>
 

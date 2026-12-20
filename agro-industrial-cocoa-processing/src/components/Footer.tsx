@@ -17,9 +17,15 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-14 border-b border-[#4A2C21]/60">
           {/* Col 1: Identité LEB-TIC */}
           <div className="md:col-span-1 space-y-4">
-            <span className="font-display text-lg font-bold tracking-tight text-[#FFFFFF] block">
-              LEB-TIC
-            </span>
+            <div className="inline-flex items-center bg-[#FAF7F2] px-3 py-1.5 rounded-[6px]">
+              <img
+                src="/images/logo-lebtic.png"
+                alt="Logo LEB-TIC"
+                width={520}
+                height={296}
+                className="h-9 w-auto object-contain"
+              />
+            </div>
             <p className="font-body text-xs text-[#E4DDD3]/85 leading-relaxed">
               Entreprise ivoirienne bi-pôle opérant dans le négoce, l'approvisionnement et la distribution de produits dérivés du cacao (avec une orientation vers la transformation industrielle à moyen terme) ainsi que dans les technologies de l'information et de la communication.
             </p>
