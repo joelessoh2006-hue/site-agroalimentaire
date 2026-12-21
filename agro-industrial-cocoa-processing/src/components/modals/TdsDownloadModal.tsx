@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
 import { CocoaProduct } from '../../types';
-import { X, FileText, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { X, FileText, CheckCircle2, AlertCircle, Send, Download } from 'lucide-react';
+
+/**
+ * Produits disposant actuellement d'une fiche technique PDF officielle validée.
+ * Les autres références restent en mode « sur demande ».
+ */
+export const AVAILABLE_TDS_SLUGS = new Set([
+  'beurre-cacao-naturel-alimentaire',
+  'masse-cacao-alimentaire',
+  'beurre-cacao-desodorise-blanc-raffine',
+]);
 
 interface TdsDownloadModalProps {
   isOpen: boolean;
@@ -24,8 +34,19 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
 
   if (!isOpen || !product) return null;
 
+  const hasOfficialPdf = AVAILABLE_TDS_SLUGS.has(product.slug);
+
   const isFreeEmailDomain =
     /@(gmail\.com|yahoo\.[a-z]+|hotmail\.[a-z]+|outlook\.[a-z]+|proton\.[a-z]+)$/i.test(email);
+
+  const triggerPdfDownload = () => {
+    const a = document.createElement('a');
+    a.href = `/api/docs/tds/${product.slug}`;
+    a.download = `TDS_${product.slug}_LEB-TIC.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,10 +65,14 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
           contactName: name || 'Responsable R&D / Achats',
           contactEmail: email,
           country: 'Non spécifié (Demande TDS Web)',
-          destinationPort: 'Envoi Fiche Technique (TDS) par e-mail',
+          destinationPort: hasOfficialPdf
+            ? 'Téléchargement Fiche Technique (TDS) PDF'
+            : 'Envoi Fiche Technique (TDS) par e-mail',
           requestType: 'sample',
           selectedProductIds: [product.id],
-          projectDescription: `Demande de fiche technique (TDS) : ${product.name} (${product.id})`,
+          projectDescription: hasOfficialPdf
+            ? `Téléchargement de la fiche technique officielle (TDS PDF) : ${product.name} (${product.id})`
+            : `Demande de fiche technique (TDS) : ${product.name} (${product.id})`,
           honeypot: honeypot || '',
         }),
       });
@@ -60,6 +85,10 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
 
       setReference(data.reference || null);
       setIsSubmitted(true);
+
+      if (hasOfficialPdf) {
+        triggerPdfDownload();
+      }
     } catch {
       setSubmitError("Erreur de connexion. Veuillez réessayer ou écrire à commercial@lebtic.ci.");
     } finally {
@@ -201,13 +230,21 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
                   disabled={isSubmitting}
                   className="w-full py-2.5 px-4 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer border border-[#b08745]"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Envoi en cours...' : 'Demander la Fiche Technique (TDS)'}</span>
+                  {hasOfficialPdf ? <Download className="w-4 h-4" /> : <Send className="w-4 h-4" />}
+                  <span>
+                    {isSubmitting
+                      ? 'Envoi en cours...'
+                      : hasOfficialPdf
+                      ? 'Télécharger la Fiche Technique (TDS)'
+                      : 'Demander la Fiche Technique (TDS)'}
+                  </span>
                 </button>
               </div>
 
               <p className="text-[10px] text-[#5D5753] text-center pt-1">
-                La fiche technique est transmise sur demande par notre équipe commerciale (commercial@lebtic.ci). Vos données restent confidentielles.
+                {hasOfficialPdf
+                  ? 'Le téléchargement du PDF démarre immédiatement après validation du formulaire. Vos données restent confidentielles.'
+                  : 'La fiche technique est transmise sur demande par notre équipe commerciale (commercial@lebtic.ci). Vos données restent confidentielles.'}
               </p>
             </form>
           ) : (
@@ -217,10 +254,18 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
               </div>
               <div className="space-y-1">
                 <h4 className="font-display text-lg font-bold text-[#221510]">
-                  Demande enregistrée
+                  {hasOfficialPdf ? 'Téléchargement lancé' : 'Demande enregistrée'}
                 </h4>
                 <p className="text-xs text-[#5D5753] max-w-sm mx-auto">
-                  Votre demande de fiche technique pour <strong>{product.name}</strong> a bien été transmise à notre équipe. Nous vous l'enverrons à <strong>{email}</strong> dans les meilleurs délais.
+                  {hasOfficialPdf ? (
+                    <>
+                      La fiche technique officielle pour <strong>{product.name}</strong> est en cours de téléchargement. Notre équipe reste disponible sur <strong>commercial@lebtic.ci</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Votre demande de fiche technique pour <strong>{product.name}</strong> a bien été transmise à notre équipe. Nous vous l'enverrons à <strong>{email}</strong> dans les meilleurs délais.
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -241,7 +286,30 @@ export const TdsDownloadModal: React.FC<TdsDownloadModalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 flex items-center justify-center">
+              <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
+                {hasOfficialPdf && (
+                  <>
+                    <a
+                      href={`/api/docs/tds/${product.slug}`}
+                      download={`TDS_${product.slug}_LEB-TIC.pdf`}
+                      className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#C29958] rounded-[6px] hover:bg-[#b08745] transition-colors inline-flex items-center gap-1.5 border border-[#b08745]"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Re-télécharger le PDF</span>
+                    </a>
+
+                    <a
+                      href={`/api/docs/tds/${product.slug}?inline=true`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FAF7F2] border border-[#E4DDD3] hover:bg-[#E4DDD3] rounded-[6px] transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Ouvrir dans le navigateur</span>
+                    </a>
+                  </>
+                )}
+
                 <button
                   onClick={handleReset}
                   className="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FAF7F2] border border-[#E4DDD3] hover:bg-[#E4DDD3] rounded-[6px] transition-colors cursor-pointer"

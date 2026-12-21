@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CocoaProduct } from '../../types';
+import { AVAILABLE_TDS_SLUGS } from '../modals/TdsDownloadModal';
 import { COCOA_PRODUCTS } from '../../data/products';
 import {
   ChevronLeft,
@@ -177,7 +178,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               className="min-h-[44px] py-3 px-5 text-xs font-display font-semibold uppercase tracking-wider text-[#221510] bg-[#FFFFFF] border border-[#E4DDD3] rounded-[6px] hover:border-[#C29958] hover:bg-[#FAF7F2] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <FileText className="w-4 h-4 text-[#7A561C]" />
-              <span>Demander la Fiche Technique (TDS)</span>
+              <span>
+                {AVAILABLE_TDS_SLUGS.has(product.slug)
+                  ? 'Télécharger la Fiche Technique (TDS)'
+                  : 'Demander la Fiche Technique (TDS)'}
+              </span>
             </button>
           </div>
         </div>
