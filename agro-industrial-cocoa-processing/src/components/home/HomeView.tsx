@@ -45,7 +45,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF] leading-[1.12]">
-            Négoce de dérivés du cacao et solutions technologiques pour les entreprises
+            Négoce de dérivés de produits agricoles et solutions technologiques pour les entreprises
           </h1>
 
           <p className="font-body text-base sm:text-lg text-[#E4DDD3]/95 leading-relaxed max-w-3xl">
@@ -160,7 +160,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span className="font-mono text-[11px] text-[#57534E]">NÉGOCE & DISTRIBUTION</span>
               </div>
               <h3 className="font-display text-xl font-bold text-[#221510]">
-                Approvisionnement & Négoce de Dérivés du Cacao
+                Approvisionnement & Négoce de Dérivés de Produits Agricoles
               </h3>
               <p className="font-body text-sm text-[#4f4541] leading-relaxed">
                 Approvisionnement, achat-vente, commercialisation et distribution de beurre de cacao, masse de cacao et poudre de cacao via notre réseau de fournisseurs et partenaires industriels, avec une orientation vers la transformation industrielle à moyen terme.
