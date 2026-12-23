@@ -15,7 +15,7 @@ export const COCOA_PRODUCTS: CocoaProduct[] = [
     moq: '1 palette (1 000 kg net / 40 cartons)',
     shelfLife: '24 mois à compter de la date de fabrication',
     storageConditions: 'Température 15 - 20°C, humidité relative < 60%, à l\'abri de la lumière et des odeurs étrangères',
-    colorGrade: 'Jaune paille doré caractéristique (Lovibond Y 35, R 1.8)',
+    colorGrade: 'Jaune pâle doré caractéristique (Lovibond Y 35, R 1.8)',
     meltingPoint: '32.0 - 35.0 °C (Point de glissement)',
     description: "Beurre pur extrait exclusivement par première pression mécanique continue de masse de cacao rigoureusement sélectionnée. Non désodorisé, il conserve l'arôme franc, riche et chaleureux de la fève de cacao noble. Idéal pour la chocolaterie fine et les applications nécessitant une casse sonore nette et une cristallisation bêta stable.",
     sensoryProfile: 'Arôme franc de cacao grillé, notes délicatement boisées, fusion corporelle immédiate et cassure franche à température ambiante.',
@@ -30,7 +30,7 @@ export const COCOA_PRODUCTS: CocoaProduct[] = [
       'Extraction pure pression sans solvant ni additif chimique',
       'Haute résistance thermique et brillance supérieure au tempérage',
       'Cristallisation uniforme en forme polymorphe bêta V',
-      'Faible teneur en acides gras libres (FFA < 1.75%)'
+      'Faible teneur en acides gras libres (FFA ≤ 1.75%)'
     ],
     certifications: [
       'FSSC 22000 Ver. 6.0',
